@@ -2,6 +2,8 @@
 
 Do these in order. Tick each box as you go. Wiring details are in [README.md](README.md), parts in [PARTS.md](PARTS.md).
 
+**Building the Better version (RadioMaster)?** Skip steps 2 and 3 and the ESP32 wiring in step 4; follow [Better version setup](README.md#better-version-setup) instead. Steps 1, 4, 5 and 6 are the same.
+
 ## 1. Prepare
 
 - [ ] Get the budget approved and order the parts in [PARTS.md](PARTS.md)

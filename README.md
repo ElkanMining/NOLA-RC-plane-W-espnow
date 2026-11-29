@@ -1,6 +1,13 @@
 # ESP-NOW RC Plane
 
-DIY radio control for an RC plane using two ESP32 boards and ESP-NOW (low latency, about 5-20 ms).
+A 1 m foam RC trainer plane, in two versions that share the same airframe and 3D files:
+
+| Version | Radio | Cost | Parts |
+|---|---|---|---|
+| **Budget** | DIY radio: two ESP32 boards over ESP-NOW (about 5-20 ms latency), code in this repo | Rp872.670 | [PARTS.md](PARTS.md#budget-version-rp872670) |
+| **Better** | RadioMaster transmitter (ExpressLRS) + ER6 receiver, premium motor, ESC, servos, 3 batteries | Rp2.728.750 | [PARTS.md](PARTS.md#better-version-rp2728750) |
+
+The Budget sections below (Arduino setup, controller wiring, LCD) apply only to the Budget version. For the Better version see [Better version setup](#better-version-setup).
 
 | Folder | What it is |
 |---|---|
@@ -92,3 +99,14 @@ Build notes:
 - **Balance point (CG): 62 mm behind the wing leading edge.** Slide the battery (3S 1500 mAh) forward or back until the plane balances there. The 1500 mAh is lighter, so it will usually sit right behind the firewall. Never fly it tail-heavy; add a little nose weight if needed.
 - Flight time with 3S 1500 mAh: about 8 minutes. Land when the LCD shows `LOW BATTERY!`.
 - Motor: add about 2 degrees down-thrust and 2 degrees right-thrust with washers behind the motor.
+
+## Better version setup
+
+The Better version uses the RadioMaster transmitter instead of `rc_tx` / `rc_rx`. No code to upload.
+
+1. Check the RadioMaster has an **ExpressLRS (ELRS)** module (internal or external). A CC2500-only radio cannot talk to the ER6.
+2. Update the RadioMaster and the ER6 to the same ExpressLRS version (ExpressLRS Configurator), and set the same **binding phrase** on both.
+3. Plug into the ER6: ESC on CH3 (throttle), aileron servos (Y-cable) on CH1, elevator on CH2, rudder on CH4. The ESC's BEC powers the ER6 and the servos.
+4. Solder the battery voltage wire to the ER6 **VBAT** input so the RadioMaster screen shows the plane battery voltage; set a low-voltage alarm at 3.5 V per cell (10.5 V).
+5. Set **failsafe** in the ExpressLRS settings: throttle cut, servos centred. Test it by switching the transmitter off with the prop removed.
+6. Use an **8x4.5 or 9x5** prop on the SunnySky 1400KV motor and check with the watt meter that full throttle stays under 20 A.
