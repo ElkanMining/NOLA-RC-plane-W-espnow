@@ -1,4 +1,4 @@
-﻿# Build steps
+# Build steps
 
 Do these in order. Tick each box as you go. Setup details are in [README.md](README.md), parts in [PARTS.md](PARTS.md).
 

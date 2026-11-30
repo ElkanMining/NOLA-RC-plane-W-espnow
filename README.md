@@ -1,4 +1,6 @@
-﻿# NOLA RC Plane
+# NOLA RC Plane
+
+![3D view of the plane](3d/plane_preview.png)
 
 A 1 m foam RC trainer plane flown with a RadioMaster transmitter (ExpressLRS). Two versions share the same airframe and 3D files:
 

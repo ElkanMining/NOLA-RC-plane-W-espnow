@@ -1,4 +1,4 @@
-﻿# Parts list
+# Parts list
 
 Two versions of the same plane. Prices from Shopee Indonesia on 29 Nov 2026, before shipping. Prices change; check before buying.
 

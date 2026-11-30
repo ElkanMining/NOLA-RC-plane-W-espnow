@@ -1,4 +1,4 @@
-﻿// NOLA RC trainer plane: 3 mm foam (Depron / Polyfoam) + 3D printed parts
+// NOLA RC trainer plane: 3 mm foam (Depron / Polyfoam) + 3D printed parts
 // Power: A2212 1000KV + 30A ESC + 1045 prop + 3S 1500 mAh (~8 min flights). Radio: RadioMaster + ELRS receiver (Happymodel EPW6 or RadioMaster ER6).
 // Span 1000 mm, wing area ~22 dm2, expected flying weight ~600-700 g (gentle trainer).
 //
