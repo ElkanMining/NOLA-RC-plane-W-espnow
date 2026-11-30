@@ -35,11 +35,29 @@ No coding needed: the RadioMaster runs **EdgeTX** (very old ones: OpenTX), and y
 | 12 | Flight timer | `MDL` → Model setup → Timer 1 | **10:00**, counting down, start **THs** (runs while throttle is up), sound at end |
 | 13 | Battery alarm (Better / ER6 only) | `TELEMETRY` → Discover new sensors, then `LOGICAL SWITCHES` + `SPECIAL FUNCTIONS` | Voltage sensor below **10.5 V** → play a sound |
 
+### ESC brake (stop the prop when gliding)
+
+With **brake ON**, the prop stops when the throttle is at zero instead of windmilling. A stopped prop has less drag than a windmilling one, so the plane glides a bit further, and the prop is less likely to break on landing. (A folding prop is even better, but needs a different spinner.)
+
+Hobby ESCs are set with the **throttle stick and beeps**. The steps below are the usual method for the A2212 combo ESC and the Hobbywing Skywalker; **check the leaflet that comes with your ESC**, because the beep codes differ between brands. The Skywalker can also be set with a Hobbywing LED program card.
+
+> **Propeller OFF.** In programming mode the throttle is at full when the battery is plugged in.
+
+1. Radio on, arm switch **down** (armed), throttle stick **fully up**. (The radio may warn "throttle not idle": skip the warning for this.)
+2. Plug in the plane battery. After about 2 seconds you hear a short tune, then after about 5 more seconds a special tune: the ESC is in **programming mode**.
+3. The ESC now plays the setting items one by one, each with its own beep pattern. **Brake is usually item 1** (one short beep).
+4. Right after the brake beep, move the throttle **fully down** within 3 seconds. The ESC enters the brake item and plays the options.
+5. When it plays the option for **brake ON** (usually two beeps; one beep is brake off), move the throttle **fully up**. A confirm tune means it is saved.
+6. Unplug the battery. Disarm.
+
+Check: plug in again with throttle down, spin the motor up, then cut the throttle. With brake on, the motor stops quickly instead of coasting. On the bench, spin the prop by hand at zero throttle: it should feel stiff.
+
 **Test it all (prop off, plane battery in):**
 - [ ] Each stick moves the right flap the right way (see "The controls").
 - [ ] With SF up, throttle stick does nothing. With SF down, the motor follows the stick.
 - [ ] Switch the radio **off**: the motor stops within a second and the flaps centre (failsafe).
 - [ ] Throttle up: the timer starts counting.
+- [ ] Throttle back to zero: the motor stops quickly (ESC brake on).
 
 ## 2. Check before every flight
 
