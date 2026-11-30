@@ -34,7 +34,7 @@ Do these in order. Tick each box as you go. Setup details are in [README.md](REA
 
 ## 5. Before the first flight
 
-- [ ] Balance point: **62 mm behind the wing leading edge** (move the battery, add nose weight if needed)
+- [ ] Balance point: **61 mm behind the wing leading edge** (see [test results](analysis/AERO_TEST.md)) (move the battery, add nose weight if needed)
 - [ ] Range test in ELRS range-test mode, walk about 30 m away, check the link stays solid
 - [ ] Charge the LiPo on the balance charger inside the LiPo bag
 - [ ] Fly in an open field, light wind, teacher present; land at the low-voltage alarm or after the flight time in PARTS.md

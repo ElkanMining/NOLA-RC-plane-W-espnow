@@ -12,6 +12,8 @@ A 1 m foam RC trainer plane flown with a RadioMaster transmitter (ExpressLRS). T
 | `3d/plane.scad` | The plane: 3D view, foam cutting templates and printed parts (OpenSCAD) |
 | [`PARTS.md`](PARTS.md) | Parts lists for both versions with Shopee links and prices |
 | [`BUILD_STEPS.md`](BUILD_STEPS.md) | Step-by-step checklist from ordering parts to first flight |
+| [`analysis/AERO_TEST.md`](analysis/AERO_TEST.md) | Test results: balance point, motor/prop (eCalc), airflow simulation (VLM) |
+| `analysis/vlm.py` | Vortex Lattice airflow simulation, run with `python analysis/vlm.py` |
 
 ## RadioMaster setup
 
@@ -46,6 +48,6 @@ Build notes:
 - Wing: glue the KF top layer onto the front half of the wing bottom. Add a spar (6 mm wooden dowel) under the KF step, full span.
 - Dihedral: cut the wing at the centre, sand a small bevel, and glue it back with each tip raised about 26 mm.
 - Ailerons, elevator, rudder: cut the hinge line 2/3 through the foam, bend, and tape both sides.
-- **Balance point (CG): 62 mm behind the wing leading edge.** Slide the battery forward or back until the plane balances there. Never fly it tail-heavy; add a little nose weight if needed.
+- **Balance point (CG): 61 mm behind the wing leading edge.** Slide the battery forward or back until the plane balances there. Never fly it tail-heavy; add a little nose weight if needed.
 - Motor: add about 2 degrees down-thrust and 2 degrees right-thrust with washers behind the motor.
 - Printed parts use about 50 g of PLA (0.2 mm layers, 3 walls, 20% infill; firewall 40% infill, PETG if possible).
