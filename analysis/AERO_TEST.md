@@ -41,6 +41,7 @@ The free demo only allows motors from its list. Budget used our A2212 1000KV dat
 | Est. climb rate | 7.3 m/s | 10.3 m/s |
 
 Notes:
+- **Budget now uses the CNHL 2200mAh battery** (same as Better). The eCalc run above was done with a 1500mAh battery at 650 g. With the 2200mAh the plane weighs about 700 g: current and thrust stay the same, thrust-to-weight becomes about 1.37 : 1 (still plenty), and mixed flight time rises to about 14 min. Stall speed becomes about 26 km/h (the 700 g row in test 3).
 - Budget: eCalc warns the A2212 is slightly over its 150 W short-burst limit at full throttle (167 W). Use full throttle only for take-off and climb, or a 9x6 prop for less current.
 - Better: 28 A is with the 1250 KV stand-in and a 10x4.7 prop. On the real 1400 KV motor use an **8x4.5 to 9x4.7** prop and check with the watt meter.
 - A thrust-to-weight above 1 : 1 means the plane can climb steeply; 0.6 : 1 is the minimum for a trainer, so both have plenty.

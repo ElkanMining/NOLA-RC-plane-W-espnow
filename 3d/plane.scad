@@ -1,5 +1,5 @@
 // NOLA RC trainer plane: 3 mm foam (Depron / Polyfoam) + 3D printed parts
-// Power: A2212 1000KV + 30A ESC + 1045 prop + 3S 1500 mAh (~8 min flights). Radio: RadioMaster + ELRS receiver (Happymodel EPW6 or RadioMaster ER6).
+// Power: A2212 1000KV + 30A ESC + 1045 prop + 3S 2200 mAh (~14 min flights). Radio: RadioMaster + PWM receiver (R88, EPW6 or ER6).
 // Span 1000 mm, wing area ~22 dm2, expected flying weight ~600-700 g (gentle trainer).
 //
 // Open in OpenSCAD (free, openscad.org). Set PART, then:
@@ -12,7 +12,7 @@
 //   "motor_mount"  printed firewall for the A2212
 //   "control_horn" one control horn (print 4)
 //   "servo_mount"  one 9g servo frame (print 4)
-//   "rx_tray"      tray for the ELRS receiver
+//   "rx_tray"      tray for the receiver (R88 / EPW6 / ER6)
 //   "print_all"    all printed parts on one plate
 PART = "assembly";
 $fn = 48;
@@ -112,9 +112,9 @@ module assembly() {
   color("silver") translate([-32, 0, THRUST_Z]) rotate([0, 90, 0]) cylinder(d = 28, h = 30);
   color("gray", 0.25) translate([-45, 0, THRUST_Z]) rotate([0, 90, 0]) cylinder(d = PROP_D, h = 1);
   // insides (shown for planning): battery, receiver, servos
-  color("royalblue") translate([20, -17, FOAM + 1]) cube([76, 34, 24]);   // 3S 1500 mAh
+  color("royalblue") translate([15, -17, FOAM + 1]) cube([105, 34, 25]);  // 3S 2200 mAh
 
-  color("green") translate([150, -14, FOAM + 1]) cube([46, 29, 10]);   // ELRS receiver
+  color("green") translate([150, -14, FOAM + 1]) cube([46, 29, 10]);   // receiver
   color("orange") for (y = [-8, 8]) translate([260, y - 6, FOAM + 1]) cube([23, 12, 22]);
   // CG marker
   color("magenta") translate([CG_X, 0, FUS_H + 2 * FOAM + 3]) sphere(d = 8);
@@ -215,7 +215,7 @@ module servo_mount() {        // 9g servo (SG90 / MG90S), body 23 x 12.5 mm, tab
   }
 }
 
-module rx_tray() {            // ELRS PWM receiver (EPW6 / ER6), up to 45 x 28 mm
+module rx_tray() {            // PWM receiver (R88 / EPW6 / ER6), up to 45 x 28 mm
   L = 46; W = 29; wall = 1.5; H = 10;
   difference() {
     translate([-wall, -wall, 0]) cube([L + 2 * wall, W + 2 * wall, H]);

@@ -2,11 +2,11 @@
 
 ![3D view of the plane](3d/plane_preview.png)
 
-A 1 m foam RC trainer plane flown with a RadioMaster transmitter (ExpressLRS). Two versions share the same airframe and 3D files:
+A 1 m foam RC trainer plane flown with the school's (older) RadioMaster transmitter. Two versions share the same airframe and 3D files:
 
 | Version | Receiver and power system | Cost | Parts |
 |---|---|---|---|
-| **Budget** | Happymodel EPW6 receiver, A2212 motor, MG90S servos, 1 battery | Rp1.052.084 | [PARTS.md](PARTS.md#budget-version-rp1052084) |
+| **Budget** | R88 or EPW6 receiver, A2212 motor, MG90S servos, 1x CNHL 2200mAh battery | Rp785.564 + receiver (about Rp1,0 juta) | [PARTS.md](PARTS.md#budget-version-rp785564--receiver) |
 | **Better** | RadioMaster ER6 receiver, SunnySky motor, Hobbywing ESC, Emax servos, 3 batteries | Rp2.728.750 | [PARTS.md](PARTS.md#better-version-rp2728750) |
 
 | File | What it is |
@@ -21,11 +21,13 @@ A 1 m foam RC trainer plane flown with a RadioMaster transmitter (ExpressLRS). T
 
 No code to upload: the receiver drives the ESC and servos directly.
 
-1. Check the RadioMaster has an **ExpressLRS (ELRS)** module (internal or external). A CC2500-only radio cannot talk to an ELRS receiver.
-2. Update the RadioMaster and the receiver to the same ExpressLRS version (ExpressLRS Configurator), and set the same **binding phrase** on both.
-3. Plug into the receiver: aileron servos (Y-cable) on CH1, elevator on CH2, ESC on CH3 (throttle), rudder on CH4. The ESC's BEC powers the receiver and the servos.
-4. Better (ER6) only: solder the battery voltage wire to the ER6 **VBAT** input so the RadioMaster screen shows the plane battery voltage; set a low-voltage alarm at 3.5 V per cell (10.5 V).
-5. Set **failsafe** in the ExpressLRS settings: throttle cut, servos centred. Test it by switching the transmitter off with the prop removed.
+1. Check which radio system the RadioMaster has (start screen or back sticker): **ELRS** or **4-in-1 / CC2500**. This decides the receiver; see [Which receiver?](PARTS.md#which-receiver-check-the-radiomaster-first).
+2. Bind the receiver:
+   - **R88 (4-in-1 / CC2500):** on the RadioMaster create a model with protocol **FrSky D16** (or D8), hold the R88 bind button while powering it, then press Bind on the radio.
+   - **EPW6 / ER6 (ELRS):** update the radio and receiver to the same ExpressLRS version (ExpressLRS Configurator) and set the same **binding phrase** on both.
+3. Plug into the receiver: aileron servos (Y-cable) on CH1, elevator on CH2, ESC on CH3 (throttle), rudder on CH4 (default AETR order). The ESC's BEC powers the receiver and the servos.
+4. Better (ER6) only: solder the battery voltage wire to the ER6 **VBAT** input so the RadioMaster screen shows the plane battery voltage; set a low-voltage alarm at 3.5 V per cell (10.5 V). Without voltage telemetry, use a timer: land after 10 minutes.
+5. Set **failsafe**: throttle cut, servos centred (R88: set it on the radio's model failsafe page; ELRS: in the ExpressLRS settings). Test it by switching the transmitter off with the prop removed.
 6. Props: Budget uses the 1045 prop that comes with the A2212. Better uses an **8x4.5 or 9x5** prop on the SunnySky 1400KV; check with the watt meter that full throttle stays under 20 A.
 
 ## Safety
@@ -50,6 +52,6 @@ Build notes:
 - Wing: glue the KF top layer onto the front half of the wing bottom. Add a spar (6 mm wooden dowel) under the KF step, full span.
 - Dihedral: cut the wing at the centre, sand a small bevel, and glue it back with each tip raised about 26 mm.
 - Ailerons, elevator, rudder: cut the hinge line 2/3 through the foam, bend, and tape both sides.
-- **Balance point (CG): 61 mm behind the wing leading edge.** Slide the battery forward or back until the plane balances there. Never fly it tail-heavy; add a little nose weight if needed.
+- **Balance point (CG): 61 mm behind the wing leading edge.** Slide the battery (CNHL 2200mAh, about 180 g) forward or back until the plane balances there. Never fly it tail-heavy; add a little nose weight if needed.
 - Motor: add about 2 degrees down-thrust and 2 degrees right-thrust with washers behind the motor.
 - Printed parts use about 50 g of PLA (0.2 mm layers, 3 walls, 20% infill; firewall 40% infill, PETG if possible).

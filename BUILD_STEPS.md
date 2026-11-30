@@ -5,12 +5,12 @@ Do these in order. Tick each box as you go. Setup details are in [README.md](REA
 ## 1. Prepare
 
 - [ ] Choose Budget or Better, get it approved, and order the parts in [PARTS.md](PARTS.md)
-- [ ] Check the RadioMaster has **ExpressLRS (ELRS)**
-- [ ] Install OpenSCAD (openscad.org) and ExpressLRS Configurator
+- [ ] Check which radio system the RadioMaster has (**ELRS** or **4-in-1 / CC2500**) and order the matching receiver ([Which receiver?](PARTS.md#which-receiver-check-the-radiomaster-first))
+- [ ] Install OpenSCAD (openscad.org); for ELRS also ExpressLRS Configurator
 
 ## 2. Radio on the desk (no plane yet)
 
-- [ ] Flash the RadioMaster and the receiver with the same ExpressLRS version and binding phrase
+- [ ] Bind the receiver to the RadioMaster (R88: FrSky D16 bind; ELRS: same version and binding phrase), see [README](README.md#radiomaster-setup)
 - [ ] Power the receiver from the ESC, check it binds (solid LED)
 - [ ] Plug in one servo and check it moves with the sticks
 - [ ] Set failsafe (throttle cut, servos centred) and set up an arm switch on the RadioMaster
@@ -35,6 +35,6 @@ Do these in order. Tick each box as you go. Setup details are in [README.md](REA
 ## 5. Before the first flight
 
 - [ ] Balance point: **61 mm behind the wing leading edge** (see [test results](analysis/AERO_TEST.md)) (move the battery, add nose weight if needed)
-- [ ] Range test in ELRS range-test mode, walk about 30 m away, check the link stays solid
+- [ ] Range test (radio's range-check / range-test mode), walk about 30 m away, check the controls still respond
 - [ ] Charge the LiPo on the balance charger inside the LiPo bag
 - [ ] Fly in an open field, light wind, teacher present; land at the low-voltage alarm or after the flight time in PARTS.md

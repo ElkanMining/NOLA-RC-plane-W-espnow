@@ -4,17 +4,26 @@ Two versions of the same plane. Prices from Shopee Indonesia on 29 Nov 2026, bef
 
 | Version | Radio | Cost |
 |---|---|---|
-| **Budget** | RadioMaster transmitter (already owned) + Happymodel EPW6 ELRS receiver, budget power system | **Rp1.052.084** |
+| **Budget** | RadioMaster transmitter (already owned) + receiver (see below), budget power system, CNHL 2200mAh battery | **Rp785.564 + receiver (about Rp1,0 juta)** |
 | **Better** | RadioMaster transmitter (already owned) + RadioMaster ER6 ELRS receiver, premium power system | **Rp2.728.750** |
+
+## Which receiver? Check the RadioMaster first
+
+Our RadioMaster is an older model. The receiver must use the same radio system as the transmitter, so check the radio's start screen or the sticker on the back before ordering:
+
+| The RadioMaster has... | Budget receiver | Better receiver |
+|---|---|---|
+| **ExpressLRS (ELRS)** | [Happymodel EPW6 ELRS 6ch PWM](https://shopee.co.id/Happymodel-ExpressLRS-ELRS-EPW6-TCXO-2.4GHz-6CH-PWM-RC-Receiver-Rx-for-Fixed-Wing-Drone-i.1860801032.40983657874), Rp239.120 | RadioMaster ER6 (listed below) |
+| **4-in-1 or CC2500 module** (most older RadioMasters: TX16S, T8 Pro, T8 Lite, TX12) | [RadioMaster R88](https://shopee.co.id/search?keyword=radiomaster%20r88) 8ch PWM (FrSky D8/D16 protocol), about Rp150.000-250.000 | RadioMaster R88 too, or add an ELRS module to the radio and use the ER6 |
 
 ---
 
-## Budget version: Rp1.052.084
+## Budget version: Rp785.564 + receiver
 
 | Part | Used for | Qty | Price (Rp) |
 |---|---|---|---|
-| [Happymodel EPW6 ELRS 6-channel PWM receiver](https://shopee.co.id/Happymodel-ExpressLRS-ELRS-EPW6-TCXO-2.4GHz-6CH-PWM-RC-Receiver-Rx-for-Fixed-Wing-Drone-i.1860801032.40983657874) | Receives the RadioMaster signal, drives ESC and servos (same shop as the battery) | 1 | 239.120 |
-| [CNHL Black 1500mAh 3S LiPo, XT60](https://shopee.co.id/CNHL-Black-Series-V2-1500mAh-11.1V-3S-100C-130C-Lipo-Battery-XT60-for-Drones-i.1860801032.55466218042) | Plane battery (~8 min flight) | 1 | 243.000 |
+| Receiver: EPW6 or R88 (see the table above) | Receives the RadioMaster signal, drives ESC and servos | 1 | 150.000-239.120 |
+| [CNHL Black 2200mAh 3S 40C LiPo, XT60](https://shopee.co.id/CNHL-Black-Series-2200mAh-3S-11.1V-40C-Lipo-Battery-with-XT60-Dean-Plug-i.1860801032.56266565269) | Plane battery (~14 min mixed flying) | 1 | 215.600 |
 | [A2212 1000KV motor + 30A ESC + 1045 props](https://shopee.co.id/A2212-1000KV-Brushless-Motor-with-30A-ESC-and-1045-Propeller-(1-pair)-i.5623654.55991992) | Plane motor and speed control | 1 | 224.089 |
 | [Polyfoam 3 mm, 100x50 cm](https://shopee.co.id/Polyfoam-Import-PxL-100x50cm-Tebal-1-5mm-10mm-Depron-Foam-Foamboard-Maket-PS-Foam-Sheet-Lembaran-Papan-i.1622994326.49751578379) | Wing, fuselage, tail | 4 | 88.000 |
 | [MG90S metal-gear servo](https://shopee.co.id/servo-mini-mg-90-mg90s-mg-90s-motor-mg90-i.533505386.43902750211) | Ailerons, elevator, rudder | 4 | 82.800 |
@@ -23,9 +32,9 @@ Two versions of the same plane. Prices from Shopee Indonesia on 29 Nov 2026, bef
 | [XT60 connector pair](https://shopee.co.id/1-Pasang-Konektor-xt60-batere-lipo-male-female-i.178615340.21954537564) | Battery to ESC (seller minimum 5) | 5 | 19.575 |
 | [Servo Y-cable 15 cm](https://shopee.co.id/Servo-extension-Y-kabel-cable-150mm-(15cm)-i.178615340.23135137673) | Joins the 2 aileron servos (seller minimum 2) | 2 | 14.000 |
 
-**Cheaper and longer flights:** the [CNHL Black 2200mAh 3S 40C](https://shopee.co.id/CNHL-Black-Series-2200mAh-3S-11.1V-40C-Lipo-Battery-with-XT60-Dean-Plug-i.1860801032.56266565269) costs Rp215.600, less than the 1500mAh above, and flies about 12 minutes instead of 8.
+The 2200mAh battery is the same one the Better version uses: cheaper than a 1500mAh and about 40% more flying time. It adds about 50 g, which the balance point calculation already allows for (see [analysis/AERO_TEST.md](analysis/AERO_TEST.md)).
 
-Already owned: RadioMaster transmitter. Check it has **ExpressLRS (ELRS)**; a CC2500-only radio needs a different receiver.
+Already owned: RadioMaster transmitter (older model; see "Which receiver?" above).
 
 ---
 
@@ -50,7 +59,7 @@ Uses the RadioMaster transmitter we already have. The receiver drives the ESC an
 
 Also buy: **8x4.5 or 9x5 propellers** (APC or Gemfan, about 4 spares) from a local RC shop. Do **not** use a 10x4.5 prop on the 1400KV motor: check the current with the watt meter and stay under 20 A.
 
-Already owned: RadioMaster transmitter. Check that it has **ExpressLRS (ELRS)** built in; a CC2500-only RadioMaster needs a different receiver.
+Already owned: RadioMaster transmitter. The ER6 needs ELRS; if the radio only has a 4-in-1/CC2500 module, use the R88 instead (see "Which receiver?" at the top).
 
 ---
 
