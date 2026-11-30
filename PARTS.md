@@ -31,7 +31,7 @@ Already owned: RadioMaster transmitter. Check it has **ExpressLRS (ELRS)**; a CC
 
 ## Better version: Rp2.728.750
 
-Uses the RadioMaster transmitter we already have, so `rc_tx/` and `rc_rx/` are not needed. The receiver drives the ESC and servos directly and sends battery voltage back to the RadioMaster screen.
+Uses the RadioMaster transmitter we already have. The receiver drives the ESC and servos directly and sends battery voltage back to the RadioMaster screen.
 
 | Part | Why it is better | Qty | Price (Rp) |
 |---|---|---|---|

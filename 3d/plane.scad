@@ -1,5 +1,5 @@
-// ESP-NOW RC trainer plane: 3 mm foam (Depron / Polyfoam) + 3D printed parts
-// Power: A2212 1000KV + 30A ESC + 1045 prop + 3S 1500 mAh (~8 min flights). Receiver: ESP32-S3.
+﻿// NOLA RC trainer plane: 3 mm foam (Depron / Polyfoam) + 3D printed parts
+// Power: A2212 1000KV + 30A ESC + 1045 prop + 3S 1500 mAh (~8 min flights). Radio: RadioMaster + ELRS receiver (Happymodel EPW6 or RadioMaster ER6).
 // Span 1000 mm, wing area ~22 dm2, expected flying weight ~600-700 g (gentle trainer).
 //
 // Open in OpenSCAD (free, openscad.org). Set PART, then:
@@ -12,7 +12,7 @@
 //   "motor_mount"  printed firewall for the A2212
 //   "control_horn" one control horn (print 4)
 //   "servo_mount"  one 9g servo frame (print 4)
-//   "esp32_tray"   tray for the ESP32-S3 dev board
+//   "rx_tray"      tray for the ELRS receiver
 //   "print_all"    all printed parts on one plate
 PART = "assembly";
 $fn = 48;
@@ -114,7 +114,7 @@ module assembly() {
   // insides (shown for planning): battery, receiver, servos
   color("royalblue") translate([20, -17, FOAM + 1]) cube([76, 34, 24]);   // 3S 1500 mAh
 
-  color("green") translate([150, -14, FOAM + 1]) cube([69, 28, 10]);
+  color("green") translate([150, -14, FOAM + 1]) cube([46, 29, 10]);   // ELRS receiver
   color("orange") for (y = [-8, 8]) translate([260, y - 6, FOAM + 1]) cube([23, 12, 22]);
   // CG marker
   color("magenta") translate([CG_X, 0, FUS_H + 2 * FOAM + 3]) sphere(d = 8);
@@ -215,12 +215,12 @@ module servo_mount() {        // 9g servo (SG90 / MG90S), body 23 x 12.5 mm, tab
   }
 }
 
-module esp32_tray() {         // ESP32-S3-DevKitC-1, 69 x 25.5 mm
-  L = 72; W = 29; wall = 1.5; H = 8;
+module rx_tray() {            // ELRS PWM receiver (EPW6 / ER6), up to 45 x 28 mm
+  L = 46; W = 29; wall = 1.5; H = 10;
   difference() {
     translate([-wall, -wall, 0]) cube([L + 2 * wall, W + 2 * wall, H]);
     translate([0, 0, 1.5]) cube([L, W, H]);
-    translate([-wall - 1, W / 2 - 6, 3]) cube([wall + 2, 12, H]);   // USB end opening
+    translate([-wall - 1, W / 2 - 6, 3]) cube([wall + 2, 12, H]);   // servo lead opening
     for (x = [12, L - 15]) translate([x, -wall - 1, -1]) cube([3, W + 2 * wall + 2, 1.5 + 1]);  // velcro strap slots
     translate([L / 2 - 10, W / 2 - 1.5, -1]) cube([20, 3, 4]);       // wire/zip-tie slot
   }
@@ -230,7 +230,7 @@ module print_all() {
   motor_mount();
   for (i = [0:3]) translate([50 + i * 22, 0, 0]) control_horn();
   for (i = [0:3]) translate([60 + (i % 2) * 45, 30 + floor(i / 2) * 22, 0]) servo_mount();
-  translate([-40, 90, 0]) esp32_tray();
+  translate([-40, 90, 0]) rx_tray();
 }
 
 // ---------- OUTPUT ----------
@@ -239,5 +239,5 @@ if (PART == "templates") templates();
 if (PART == "motor_mount") motor_mount();
 if (PART == "control_horn") control_horn();
 if (PART == "servo_mount") servo_mount();
-if (PART == "esp32_tray") esp32_tray();
+if (PART == "rx_tray") rx_tray();
 if (PART == "print_all") print_all();
