@@ -11,6 +11,8 @@ A 1 m foam RC trainer plane flown with the school's (older) RadioMaster transmit
 
 | File | What it is |
 |---|---|
+| [`PROJECT_PLAN.md`](PROJECT_PLAN.md) | **Start here:** goal, roles, timeline, week-1 checklist, budget, risks, safety plan, decisions |
+| [`TEST_LOG.md`](TEST_LOG.md) | Logbook to fill in: predicted vs measured, weights, bench tests, flights, simulator practice |
 | `3d/plane.scad` | The plane: 3D view, foam cutting templates and printed parts (OpenSCAD) |
 | [`PARTS.md`](PARTS.md) | Parts lists for both versions with Shopee links and prices |
 | [`BUILD_STEPS.md`](BUILD_STEPS.md) | Step-by-step checklist from ordering parts to first flight |
