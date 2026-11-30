@@ -17,13 +17,29 @@ Stick right = right aileron **up**, left aileron **down**. Stick back = elevator
 
 ## 1. Set up the RadioMaster (once)
 
-- [ ] **Mode 2** (throttle on the left stick). This is the most common mode.
-- [ ] New model, channel order **AETR**: CH1 aileron, CH2 elevator, CH3 throttle, CH4 rudder.
-- [ ] **Arm switch** on a switch (SF or SA): when off, throttle is forced to zero. Always disarm when carrying the plane.
-- [ ] **Low rates for learning:** set aileron and elevator to about **70%** travel, with **30% expo** (softer around the centre).
-- [ ] **Throttle limit 90%** (keeps the A2212 inside its power rating, see [AERO_TEST](analysis/AERO_TEST.md)).
-- [ ] **Timer: 10 minutes**, counting while throttle is above zero.
-- [ ] **Failsafe:** throttle cut, surfaces centred. Test it every flying day with the **prop off**: switch the radio off, the motor must stop.
+No coding needed: the RadioMaster runs **EdgeTX** (very old ones: OpenTX), and you set it up in its menus. Takes about 15 minutes. Menu names can differ a little between radio models and versions. **Do all of this with the propeller OFF.**
+
+| # | What | Where in EdgeTX | Setting |
+|---|---|---|---|
+| 1 | Stick mode | `SYS` → Radio setup → Mode | **Mode 2** (throttle on the left stick) |
+| 2 | New model | `MDL` → Model select → New model | Template **Airplane**, name it `NOLA` |
+| 3 | Radio link | `MDL` → Model setup → Internal RF | **R88** (4-in-1 radio): Mode **MULTI**, protocol **FrSky X** (D16), sub-type D16. **EPW6 / ER6** (ELRS radio): Mode **CRSF** (ELRS) |
+| 4 | Bind | Same page → **Bind** | **R88:** hold the R88 bind button while powering the plane, press Bind on the radio, wait for a solid LED, re-power the plane. **ELRS:** same ExpressLRS version and **binding phrase** on radio and receiver (ExpressLRS Configurator) |
+| 5 | Channel order | Airplane template | **AETR**: CH1 aileron, CH2 elevator, CH3 throttle, CH4 rudder. Plug the servos in the same order |
+| 6 | Rates and expo | `INPUTS` → Ail, then Ele | **Weight 70%**, **Expo 30%** (gentle for learning; raise later) |
+| 7 | Throttle limit | `OUTPUTS` → CH3 | **Max 90%** (keeps the A2212 inside its power rating, see [AERO_TEST](analysis/AERO_TEST.md)) |
+| 8 | Arm switch | `SPECIAL FUNCTIONS` → new line | Switch **SF↑**, function **Override CH3**, value **-100**. Motor can only run with SF down. Always disarm when carrying the plane |
+| 9 | Wrong direction? | `OUTPUTS` → that channel | **Invert** (check against the table in "The controls") |
+| 10 | Centre the flaps | `OUTPUTS` → that channel → Subtrim | Small adjustments only; fix big offsets with the pushrod |
+| 11 | Failsafe | **R88:** `MDL` → Model setup → Failsafe. **ELRS:** receiver settings (ELRS Lua script, `SYS` → Tools) | **Custom**: throttle **-100**, other channels centred. Then press **Set** with the sticks centred and throttle down |
+| 12 | Flight timer | `MDL` → Model setup → Timer 1 | **10:00**, counting down, start **THs** (runs while throttle is up), sound at end |
+| 13 | Battery alarm (Better / ER6 only) | `TELEMETRY` → Discover new sensors, then `LOGICAL SWITCHES` + `SPECIAL FUNCTIONS` | Voltage sensor below **10.5 V** → play a sound |
+
+**Test it all (prop off, plane battery in):**
+- [ ] Each stick moves the right flap the right way (see "The controls").
+- [ ] With SF up, throttle stick does nothing. With SF down, the motor follows the stick.
+- [ ] Switch the radio **off**: the motor stops within a second and the flaps centre (failsafe).
+- [ ] Throttle up: the timer starts counting.
 
 ## 2. Check before every flight
 
