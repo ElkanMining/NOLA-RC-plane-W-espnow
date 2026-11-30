@@ -14,6 +14,7 @@ A 1 m foam RC trainer plane flown with the school's (older) RadioMaster transmit
 | `3d/plane.scad` | The plane: 3D view, foam cutting templates and printed parts (OpenSCAD) |
 | [`PARTS.md`](PARTS.md) | Parts lists for both versions with Shopee links and prices |
 | [`BUILD_STEPS.md`](BUILD_STEPS.md) | Step-by-step checklist from ordering parts to first flight |
+| [`radio/`](radio/README.md) | RadioMaster (EdgeTX) model files to import over USB-C: R88 / 4-in-1 and ELRS versions |
 | [`FLIGHT_GUIDE.md`](FLIGHT_GUIDE.md) | How to fly: controls, radio setup, pre-flight checks, take-off, turns, landing, emergencies |
 | [`analysis/AERO_TEST.md`](analysis/AERO_TEST.md) | Test results: balance point, motor/prop (eCalc), airflow simulation (VLM) |
 | `analysis/vlm.py` | Vortex Lattice airflow simulation, run with `python analysis/vlm.py` |

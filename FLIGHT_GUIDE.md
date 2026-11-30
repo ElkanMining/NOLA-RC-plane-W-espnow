@@ -17,7 +17,9 @@ Stick right = right aileron **up**, left aileron **down**. Stick back = elevator
 
 ## 1. Set up the RadioMaster (once)
 
-No coding needed: the RadioMaster runs **EdgeTX** (very old ones: OpenTX), and you set it up in its menus. Takes about 15 minutes. Menu names can differ a little between radio models and versions. **Do all of this with the propeller OFF.**
+No coding needed: the RadioMaster runs **EdgeTX** (very old ones: OpenTX), and you set it up in its menus. Takes about 15 minutes.
+
+**Shortcut:** on EdgeTX 2.9 or newer you can import a ready-made model file over USB-C instead: see [radio/README.md](radio/README.md). You still need to set the failsafe and do the checks below. Menu names can differ a little between radio models and versions. **Do all of this with the propeller OFF.**
 
 | # | What | Where in EdgeTX | Setting |
 |---|---|---|---|
