@@ -14,6 +14,7 @@ A 1 m foam RC trainer plane flown with the school's (older) RadioMaster transmit
 | `3d/plane.scad` | The plane: 3D view, foam cutting templates and printed parts (OpenSCAD) |
 | [`PARTS.md`](PARTS.md) | Parts lists for both versions with Shopee links and prices |
 | [`BUILD_STEPS.md`](BUILD_STEPS.md) | Step-by-step checklist from ordering parts to first flight |
+| [`FLIGHT_GUIDE.md`](FLIGHT_GUIDE.md) | How to fly: controls, radio setup, pre-flight checks, take-off, turns, landing, emergencies |
 | [`analysis/AERO_TEST.md`](analysis/AERO_TEST.md) | Test results: balance point, motor/prop (eCalc), airflow simulation (VLM) |
 | `analysis/vlm.py` | Vortex Lattice airflow simulation, run with `python analysis/vlm.py` |
 
@@ -52,6 +53,7 @@ Build notes:
 - Wing: glue the KF top layer onto the front half of the wing bottom. Add a spar (6 mm wooden dowel) under the KF step, full span.
 - Dihedral: cut the wing at the centre, sand a small bevel, and glue it back with each tip raised about 26 mm.
 - Ailerons, elevator, rudder: cut the hinge line 2/3 through the foam, bend, and tape both sides.
+- Rudder: the rudder (back 40 mm of the fin) sits on top of the elevator. Cut a **notch about 45 mm wide and 15 mm deep** in the middle of the elevator's back edge, under the rudder, so the elevator can move up without hitting it. Leave a 2 mm gap under the rudder.
 - **Balance point (CG): 61 mm behind the wing leading edge.** Slide the battery (CNHL 2200mAh, about 180 g) forward or back until the plane balances there. Never fly it tail-heavy; add a little nose weight if needed.
 - Motor: add about 2 degrees down-thrust and 2 degrees right-thrust with washers behind the motor.
 - Printed parts use about 50 g of PLA (0.2 mm layers, 3 walls, 20% infill; firewall 40% infill, PETG if possible).

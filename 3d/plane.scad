@@ -103,11 +103,11 @@ module assembly() {
     color("red") linear_extrude(FOAM) elevator_2d();
   }
   // fin + rudder (trailing edge lined up with stabilizer trailing edge)
-  translate([HSTAB_X + HSTAB_CHORD - FIN_ROOT, 0, FUS_H + FOAM]) rotate([90, 0, 0])
-    linear_extrude(FOAM, center = true) {
-      color("white") fin_2d();
-      color("red") rudder_2d();
-    }
+  // (colour is set on each 3D extrusion: OpenSCAD ignores colour on 2D shapes)
+  translate([HSTAB_X + HSTAB_CHORD - FIN_ROOT, 0, FUS_H + FOAM]) rotate([90, 0, 0]) {
+    color("white") linear_extrude(FOAM, center = true) fin_2d();
+    color("red") linear_extrude(FOAM, center = true) rudder_2d();
+  }
   // motor and prop disc
   color("silver") translate([-32, 0, THRUST_Z]) rotate([0, 90, 0]) cylinder(d = 28, h = 30);
   color("gray", 0.25) translate([-45, 0, THRUST_Z]) rotate([0, 90, 0]) cylinder(d = PROP_D, h = 1);

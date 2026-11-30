@@ -37,4 +37,5 @@ Do these in order. Tick each box as you go. Setup details are in [README.md](REA
 - [ ] Balance point: **61 mm behind the wing leading edge** (see [test results](analysis/AERO_TEST.md)) (move the battery, add nose weight if needed)
 - [ ] Range test (radio's range-check / range-test mode), walk about 30 m away, check the controls still respond
 - [ ] Charge the LiPo on the balance charger inside the LiPo bag
-- [ ] Fly in an open field, light wind, teacher present; land at the low-voltage alarm or after the flight time in PARTS.md
+- [ ] Read the [flight guide](FLIGHT_GUIDE.md) and set up the RadioMaster (low rates, throttle limit, 10-minute timer)
+- [ ] Fly in an open field, light wind, teacher present; land when the timer beeps
