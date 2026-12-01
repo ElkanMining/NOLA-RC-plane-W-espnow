@@ -2,7 +2,7 @@
 
 ![3D view of the plane](3d/plane_preview.png)
 
-A 1 m foam RC trainer plane flown with the school's **RadioMaster T8 Pro** transmitter and a **RadioMaster R88** receiver. Two versions share the same airframe, radio and 3D files:
+A 1 m foam RC trainer plane flown with the school's **Jumper T-Pro** transmitter and a **RadioMaster R88** receiver. Two versions share the same airframe, radio and 3D files:
 
 | Version | Power system | Cost | Parts |
 |---|---|---|---|
@@ -17,16 +17,16 @@ A 1 m foam RC trainer plane flown with the school's **RadioMaster T8 Pro** trans
 | [`PARTS.md`](PARTS.md) | Parts lists for both versions with Shopee links and prices |
 | [`BUILD_STEPS.md`](BUILD_STEPS.md) | Step-by-step checklist from ordering parts to first flight |
 | [`sim_controller/`](sim_controller/README.md) | DIY USB controller for PicaSim practice: Nano ESP32 + joystick + 10k pot |
-| [`radio/`](radio/README.md) | T8 Pro (EdgeTX) model file to import over USB-C, for the R88 receiver |
+| [`radio/`](radio/README.md) | T-Pro (EdgeTX) model file to import over USB-C, for the R88 receiver |
 | [`FLIGHT_GUIDE.md`](FLIGHT_GUIDE.md) | How to fly: controls, radio setup, pre-flight checks, take-off, turns, landing, emergencies |
 | [`analysis/AERO_TEST.md`](analysis/AERO_TEST.md) | Test results: balance point, motor/prop (eCalc), airflow simulation (VLM) |
 | `analysis/vlm.py` | Vortex Lattice airflow simulation, run with `python analysis/vlm.py` |
 
-## Radio setup (RadioMaster T8 Pro + R88)
+## Radio setup (Jumper T-Pro + R88)
 
-No code to upload: the receiver drives the ESC and servos directly. The T8 Pro has a built-in CC2500 multiprotocol module (no ELRS), so the receiver is the **R88** for both versions. Full menu steps: [FLIGHT_GUIDE.md](FLIGHT_GUIDE.md#1-set-up-the-radiomaster-t8-pro-once).
+No code to upload: the receiver drives the ESC and servos directly. The T-Pro has a built-in JP4IN1 multiprotocol module (FrSky D8/D16 and other older protocols, no ELRS), so the receiver is the **R88** for both versions. Full menu steps: [FLIGHT_GUIDE.md](FLIGHT_GUIDE.md#1-set-up-the-jumper-t-pro-once).
 
-1. Check the firmware: `SYS` → Version. **EdgeTX** can import the ready-made model in [`radio/`](radio/README.md). **OpenTX** (factory firmware on older T8 Pros) cannot; set the model up by hand or update to EdgeTX (2.11 is the last EdgeTX version for the T8 Pro).
+1. Check the firmware: `SYS` → Version. **EdgeTX** can import the ready-made model in [`radio/`](radio/README.md). **OpenTX** (ours runs OpenTX 2.3.14) cannot; set the model up by hand or update to EdgeTX (2.11 is the last EdgeTX version for the T-Pro).
 2. Bind: Internal RF → **MULTI**, protocol **FrSky X**, sub-type **D16**. Hold the R88 bind button while powering it, then press Bind on the radio. Then fine-tune the frequency (**Freq tune**) as described in the flight guide.
 3. Plug into the receiver: aileron servos (Y-cable) on CH1, elevator on CH2, ESC on CH3 (throttle), rudder on CH4 (default AETR order). The ESC's BEC powers the receiver and the servos.
 4. Arm switch: **SA** (SA up = motor locked). Battery: the R88 has no voltage telemetry, so use the timer and land after 10 minutes.
@@ -36,7 +36,7 @@ No code to upload: the receiver drives the ESC and servos directly. The T8 Pro h
 ## Safety
 
 - **Take the propeller off** for all bench tests.
-- Arm the motor only with the throttle at zero; use the T8 Pro's arm switch (SA).
+- Arm the motor only with the throttle at zero; use the T-Pro's arm switch (SA).
 - Charge LiPos only on a balance charger, in a LiPo bag, never unattended.
 - Fly in an open field, light wind, teacher present, away from people, roads and buildings.
 

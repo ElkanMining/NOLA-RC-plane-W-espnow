@@ -4,12 +4,12 @@ Two versions of the same plane. Prices from Shopee Indonesia on 29 Nov 2026, bef
 
 | Version | Radio | Cost |
 |---|---|---|
-| **Budget** | RadioMaster T8 Pro (already owned) + R88 receiver, budget power system, CNHL 2200mAh battery | **about Rp985.000** |
-| **Better** | RadioMaster T8 Pro (already owned) + R88 receiver, premium power system, 3 batteries | **about Rp2.430.000** |
+| **Budget** | Jumper T-Pro (already owned) + R88 receiver, budget power system, CNHL 2200mAh battery | **about Rp985.000** |
+| **Better** | Jumper T-Pro (already owned) + R88 receiver, premium power system, 3 batteries | **about Rp2.430.000** |
 
 ## Receiver: RadioMaster R88 (both versions)
 
-The school's radio is a **RadioMaster T8 Pro**. It has a built-in **CC2500 multiprotocol** module (FrSky D8/D16 and other older protocols, not ExpressLRS), so it cannot talk to ELRS receivers (EPW6, ER6). Use the **[RadioMaster R88](https://shopee.co.id/search?keyword=radiomaster%20r88)**: 8 PWM channels, FrSky D8/D16 protocol, made for RadioMaster multiprotocol radios. About Rp150.000-250.000 (Rp200.000 is used in the totals below; check the price when ordering). Buy the **R88 V2** if there is a choice.
+The school's radio is a **Jumper T-Pro**. It has a built-in **JP4IN1 multiprotocol** module (FrSky D8/D16 and other older protocols, not ExpressLRS), so it cannot talk to ELRS receivers (EPW6, ER6). Use the **[RadioMaster R88](https://shopee.co.id/search?keyword=radiomaster%20r88)**: 8 PWM channels, FrSky D8/D16 protocol, made for multiprotocol radios like the T-Pro. About Rp150.000-250.000 (Rp200.000 is used in the totals below; check the price when ordering). Buy the **R88 V2** if there is a choice.
 
 The R88 sends back signal strength (RSSI) only, not battery voltage, so both versions use the **10-minute flight timer** to know when to land.
 
@@ -21,7 +21,7 @@ Rp785.564 for the parts with links + about Rp200.000 for the R88.
 
 | Part | Used for | Qty | Price (Rp) |
 |---|---|---|---|
-| [RadioMaster R88 V2 receiver](https://shopee.co.id/search?keyword=radiomaster%20r88) | Receives the T8 Pro signal, drives ESC and servos | 1 | about 200.000 |
+| [RadioMaster R88 V2 receiver](https://shopee.co.id/search?keyword=radiomaster%20r88) | Receives the T-Pro signal, drives ESC and servos | 1 | about 200.000 |
 | [CNHL Black 2200mAh 3S 40C LiPo, XT60](https://shopee.co.id/CNHL-Black-Series-2200mAh-3S-11.1V-40C-Lipo-Battery-with-XT60-Dean-Plug-i.1860801032.56266565269) | Plane battery (~14 min mixed flying) | 1 | 215.600 |
 | [A2212 1000KV motor + 30A ESC + 1045 props](https://shopee.co.id/A2212-1000KV-Brushless-Motor-with-30A-ESC-and-1045-Propeller-(1-pair)-i.5623654.55991992) | Plane motor and speed control | 1 | 224.089 |
 | [Polyfoam 3 mm, 100x50 cm](https://shopee.co.id/Polyfoam-Import-PxL-100x50cm-Tebal-1-5mm-10mm-Depron-Foam-Foamboard-Maket-PS-Foam-Sheet-Lembaran-Papan-i.1622994326.49751578379) | Wing, fuselage, tail | 4 | 88.000 |
@@ -33,17 +33,17 @@ Rp785.564 for the parts with links + about Rp200.000 for the R88.
 
 The 2200mAh battery is the same one the Better version uses: cheaper than a 1500mAh and about 40% more flying time. It adds about 50 g, which the balance point calculation already allows for (see [analysis/AERO_TEST.md](analysis/AERO_TEST.md)).
 
-Already owned: RadioMaster T8 Pro transmitter.
+Already owned: Jumper T-Pro transmitter.
 
 ---
 
 ## Better version: about Rp2.430.000
 
-Rp2.229.607 for the parts with links + about Rp200.000 for the R88. Uses the same T8 Pro and the same R88 receiver as the Budget version; the money goes into the power system, servos, batteries and charger.
+Rp2.229.607 for the parts with links + about Rp200.000 for the R88. Uses the same T-Pro and the same R88 receiver as the Budget version; the money goes into the power system, servos, batteries and charger.
 
 | Part | Why it is better | Qty | Price (Rp) |
 |---|---|---|---|
-| [RadioMaster R88 V2 receiver](https://shopee.co.id/search?keyword=radiomaster%20r88) | Same receiver as Budget (the T8 Pro only works with D8/D16 receivers) | 1 | about 200.000 |
+| [RadioMaster R88 V2 receiver](https://shopee.co.id/search?keyword=radiomaster%20r88) | Same receiver as Budget (the T-Pro's JP4IN1 module talks FrSky D16, not ELRS) | 1 | about 200.000 |
 | [CNHL Black 2200mAh 3S 40C LiPo, XT60](https://shopee.co.id/CNHL-Black-Series-2200mAh-3S-11.1V-40C-Lipo-Battery-with-XT60-Dean-Plug-i.1860801032.56266565269) | 3 batteries = about 35 min of flying per session | 3 | 646.800 |
 | [ToolkitRC M4AC smart charger](https://shopee.co.id/ToolkitRC-M4AC-30w-LiPO-LiFE-LiHV-Compact-AC-Smart-RC-Batteries-Charger-With-XT60-Interface-32-Bit-ARM-IPS-Bright-for-RC-FPV-Racing-Drone-i.1860801032.47766245336) | Balance + storage charge, cell readout, same shop as the batteries | 1 | 455.700 |
 | [SunnySky X2212 1400KV II motor](https://shopee.co.id/Motor-Brushless-Sunnysky-X2212-1400KV-II-for-Plane-dan-multi-Copter-i.159441474.20306189810) | Brand-name motor, better bearings and efficiency | 1 | 320.000 |
@@ -58,7 +58,7 @@ Rp2.229.607 for the parts with links + about Rp200.000 for the R88. Uses the sam
 
 Also buy: **8x4.5 or 9x5 propellers** (APC or Gemfan, about 4 spares) from a local RC shop. Do **not** use a 10x4.5 prop on the 1400KV motor: check the current with the watt meter and stay under 20 A.
 
-Already owned: RadioMaster T8 Pro transmitter.
+Already owned: Jumper T-Pro transmitter.
 
 ---
 

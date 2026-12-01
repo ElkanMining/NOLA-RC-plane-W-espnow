@@ -15,9 +15,9 @@ How to fly the NOLA RC trainer safely, from radio setup to landing. Read it all 
 
 Stick right = right aileron **up**, left aileron **down**. Stick back = elevator **up**. Left stick right = rudder **right**.
 
-## 1. Set up the RadioMaster T8 Pro (once)
+## 1. Set up the Jumper T-Pro (once)
 
-No coding needed: you set up the T8 Pro in its menus. Takes about 15 minutes. Check the firmware first: `SYS` → Version. Older T8 Pros came with **OpenTX**; the menus are almost the same as EdgeTX, but only **EdgeTX** can import the ready-made model file. EdgeTX 2.11 is the last version that supports the T8 Pro.
+No coding needed: you set up the T-Pro in its menus. Takes about 15 minutes. Check the firmware first: `SYS` → Version. Our T-Pro runs **OpenTX 2.3.14** (checked 1 Dec 2026); the menus are almost the same as EdgeTX, but only **EdgeTX** can import the ready-made model file. EdgeTX 2.11 is the last version that supports the T-Pro.
 
 **Shortcut (EdgeTX 2.9 to 2.11):** import the ready-made model file over USB-C instead: see [radio/README.md](radio/README.md). You still need to bind, set the failsafe and do the checks below. **Do all of this with the propeller OFF.**
 
@@ -31,7 +31,7 @@ No coding needed: you set up the T8 Pro in its menus. Takes about 15 minutes. Ch
 | 5 | Channel order | Airplane template | **AETR**: CH1 aileron, CH2 elevator, CH3 throttle, CH4 rudder. Plug the servos in the same order |
 | 6 | Rates and expo | `INPUTS` → Ail, then Ele | **Weight 70%**, **Expo 30%** (gentle for learning; raise later) |
 | 7 | Throttle limit | `OUTPUTS` → CH3 | **Max 90%** (keeps the A2212 inside its power rating, see [AERO_TEST](analysis/AERO_TEST.md)) |
-| 8 | Arm switch | `SPECIAL FUNCTIONS` → new line | Switch **SA↑**, function **Override CH3**, value **-100**. Motor can only run with SA down (SA is a 2-position switch; its label is printed next to it). Always disarm when carrying the plane |
+| 8 | Arm switch | `SPECIAL FUNCTIONS` → new line | Switch **SA↑**, function **Override CH3**, value **-100**. Motor can only run with SA down (SA is a 3-position switch: up = locked, middle or down = armed; use down to arm). Always disarm when carrying the plane |
 | 9 | Wrong direction? | `OUTPUTS` → that channel | **Invert** (check against the table in "The controls") |
 | 10 | Centre the flaps | `OUTPUTS` → that channel → Subtrim | Small adjustments only; fix big offsets with the pushrod |
 | 11 | Failsafe | `MDL` → Model setup → Internal RF → Failsafe | **Custom**: throttle **-100**, other channels centred. Then press **Set** with the sticks centred and throttle down |

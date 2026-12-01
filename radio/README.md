@@ -1,10 +1,10 @@
-# T8 Pro model file (EdgeTX)
+# T-Pro model file (EdgeTX)
 
-Ready-made model settings for the NOLA plane on the school's **RadioMaster T8 Pro** with the **R88** receiver, so you do not have to set everything up by hand. Copy the file to the radio over USB-C.
+Ready-made model settings for the NOLA plane on the school's **Jumper T-Pro** with the **R88** receiver, so you do not have to set everything up by hand. Copy the file to the radio over USB-C.
 
 | File | Radio | Receiver |
 |---|---|---|
-| [`NOLA_T8Pro_R88.yml`](NOLA_T8Pro_R88.yml) | RadioMaster T8 Pro (internal CC2500 multiprotocol module) | RadioMaster R88 (FrSky X, D16) |
+| [`NOLA_TPro_R88.yml`](NOLA_TPro_R88.yml) | Jumper T-Pro (internal JP4IN1 multiprotocol module) | RadioMaster R88 (FrSky X, D16) |
 
 ## What is inside
 
@@ -20,11 +20,11 @@ Ready-made model settings for the NOLA plane on the school's **RadioMaster T8 Pr
 | Radio link | Internal multiprotocol module, FrSky X, D16, 8 channels |
 | Failsafe | **Not set in the file: you set it on the radio** (step 6 below) |
 
-Written in EdgeTX 2.9 format (`semver: 2.9.0`); EdgeTX 2.10 and 2.11 convert it automatically when they load it (2.11 is the last EdgeTX version for the T8 Pro). It has been checked to be valid YAML and the values were compared against real EdgeTX model files, but it has **not been tested on a real radio yet**, so do the full check below.
+Written in EdgeTX 2.9 format (`semver: 2.9.0`); EdgeTX 2.10 and 2.11 convert it automatically when they load it (2.11 is the last EdgeTX version for the T-Pro). It has been checked to be valid YAML and the values were compared against real EdgeTX model files, but it has **not been tested on a real radio yet**, so do the full check below.
 
 ## How to import (USB-C)
 
-1. Check the firmware: `SYS` → Version. It must be **EdgeTX 2.9 or newer**. Older T8 Pros came with **OpenTX**, which cannot use this file: either set the model up by hand with [FLIGHT_GUIDE.md](../FLIGHT_GUIDE.md) section 1, or update the radio to EdgeTX first (back up the radio before updating).
+1. Check the firmware: `SYS` → Version. It must be **EdgeTX 2.9 or newer**. Our T-Pro runs **OpenTX 2.3.14**, which cannot use this file: either set the model up by hand with [FLIGHT_GUIDE.md](../FLIGHT_GUIDE.md) section 1, or update the radio to EdgeTX first (back up the radio before updating). EdgeTX keeps models on a **microSD card** (FAT32); our T-Pro has none in it, so add one.
 2. Turn the radio on, plug in the USB-C cable, choose **USB Storage (SD)**. The SD card appears on the computer.
 3. Open the **`MODELS`** folder. Copy the file there and **rename it to a free model number**, for example `model50.yml` (check that name is not already used).
 4. Eject the drive, unplug, restart the radio.

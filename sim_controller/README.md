@@ -45,7 +45,7 @@ Power everything from **3V3**, not 5V (the Nano ESP32 inputs are 3.3 V only).
 4. If a control works backwards, tick **invert** for that axis in PicaSim (or set `INVERT_...` to `true` in the sketch and upload again).
 5. Pick a **high-wing trainer**, calm wind, and practise the routine in [FLIGHT_GUIDE.md](../FLIGHT_GUIDE.md): take-off, ovals, figure-8s, landing into the wind. Goal: 10 clean landings in a row.
 
-Practising on the real T8 Pro (USB Joystick mode) is even better because the sticks feel the same as on the field; use this controller when the radio is not available.
+Practising on the real T-Pro (USB Joystick mode) is even better because the sticks feel the same as on the field; use this controller when the radio is not available.
 
 ## Notes
 

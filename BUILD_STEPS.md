@@ -5,15 +5,15 @@ Do these in order. Tick each box as you go. Setup details are in [README.md](REA
 ## 1. Prepare
 
 - [ ] Choose Budget or Better, get it approved, and order the parts in [PARTS.md](PARTS.md)
-- [ ] Order the RadioMaster R88 receiver ([PARTS.md](PARTS.md#receiver-radiomaster-r88-both-versions)); check the T8 Pro firmware (`SYS` → Version: EdgeTX or OpenTX)
+- [ ] Order the RadioMaster R88 receiver ([PARTS.md](PARTS.md#receiver-radiomaster-r88-both-versions)); check the T-Pro firmware (`SYS` → Version: EdgeTX or OpenTX)
 - [ ] Install OpenSCAD (openscad.org)
 
 ## 2. Radio on the desk (no plane yet)
 
-- [ ] Bind the R88 to the T8 Pro (MULTI, FrSky X, D16) and do the frequency tune, see [README](README.md#radio-setup-radiomaster-t8-pro--r88)
+- [ ] Bind the R88 to the T-Pro (MULTI, FrSky X, D16) and do the frequency tune, see [README](README.md#radio-setup-jumper-t-pro--r88)
 - [ ] Power the receiver from the ESC, check it binds (solid LED)
 - [ ] Plug in one servo and check it moves with the sticks
-- [ ] Set failsafe (throttle cut, servos centred) and set up the arm switch (SA) on the T8 Pro
+- [ ] Set failsafe (throttle cut, servos centred) and set up the arm switch (SA) on the T-Pro
 
 ## 3. Build the plane
 
@@ -27,7 +27,7 @@ Do these in order. Tick each box as you go. Setup details are in [README.md](REA
 
 ## 4. Bench test (propeller OFF)
 
-- [ ] Check every control surface moves the right way; reverse channels on the T8 Pro if not
+- [ ] Check every control surface moves the right way; reverse channels on the T-Pro if not
 - [ ] Arm with throttle at zero; motor spins with throttle
 - [ ] Turn the transmitter off: motor must stop and servos centre (failsafe)
 
@@ -36,5 +36,5 @@ Do these in order. Tick each box as you go. Setup details are in [README.md](REA
 - [ ] Balance point: **61 mm behind the wing leading edge** (see [test results](analysis/AERO_TEST.md)) (move the battery, add nose weight if needed)
 - [ ] Range test (radio's range-check / range-test mode), walk about 30 m away, check the controls still respond
 - [ ] Charge the LiPo on the balance charger inside the LiPo bag
-- [ ] Read the [flight guide](FLIGHT_GUIDE.md) and set up the T8 Pro (low rates, throttle limit, 10-minute timer)
+- [ ] Read the [flight guide](FLIGHT_GUIDE.md) and set up the T-Pro (low rates, throttle limit, 10-minute timer)
 - [ ] Fly in an open field, light wind, teacher present; land when the timer beeps

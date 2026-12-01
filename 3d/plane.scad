@@ -1,5 +1,5 @@
 // NOLA RC trainer plane: 3 mm foam (Depron / Polyfoam) + 3D printed parts
-// Power: A2212 1000KV + 30A ESC + 1045 prop + 3S 2200 mAh (~14 min flights). Radio: RadioMaster T8 Pro + R88 PWM receiver.
+// Power: A2212 1000KV + 30A ESC + 1045 prop + 3S 2200 mAh (~14 min flights). Radio: Jumper T-Pro + R88 PWM receiver.
 // Span 1000 mm, wing area ~22 dm2, expected flying weight ~600-700 g (gentle trainer).
 //
 // Open in OpenSCAD (free, openscad.org). Set PART, then:

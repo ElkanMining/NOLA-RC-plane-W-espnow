@@ -11,7 +11,7 @@ Two students. Each owns an area, both help everywhere, and we swap for the repor
 | Area | Owner | What it covers |
 |---|---|---|
 | Build and electronics | Student A | Foam cutting, 3D printing, motor, ESC, servos, wiring, soldering |
-| Radio, testing and safety | Student B | T8 Pro radio setup, simulator practice, bench tests, test logbook, safety plan |
+| Radio, testing and safety | Student B | T-Pro radio setup, simulator practice, bench tests, test logbook, safety plan |
 | Report and presentation | Both | Write-up, photos, predicted vs measured, lessons learned |
 
 Fill in the names here: Student A = ______, Student B = ______. Supervising teacher = ______.
@@ -27,19 +27,19 @@ Dates assume we start the week of 30 Nov 2026; move them for school holidays.
 | 3 | 14 - 20 Dec | **Practice glider** | Small free-flight glider built, balanced and flying in circles |
 | 4 | 21 - 27 Dec | **Print and cut** | 3D parts printed; foam templates checked 1:1; all foam parts cut |
 | 5 | 28 Dec - 3 Jan | **Airframe** | Wing (with spar and dihedral), fuselage and tail glued; elevator notch cut |
-| 6 | 4 - 10 Jan | **Electronics and radio** | Motor, ESC, servos, receiver installed; model loaded on the T8 Pro |
+| 6 | 4 - 10 Jan | **Electronics and radio** | Motor, ESC, servos, receiver installed; model loaded on the T-Pro |
 | 7 | 11 - 17 Jan | **Bench tests** | Every item in "Bench tests" in [TEST_LOG.md](TEST_LOG.md) passed, prop off then on |
 | 8 | 18 - 24 Jan | **Glide test and first flight** | Hand-glide test, then first flight with an experienced pilot or teacher present |
 | 9 | 25 - 31 Jan | **Flights and report** | 3 good flights logged; report and presentation done |
 
 ## Week 1 checklist (do these first)
 
-- [x] Radio model: **RadioMaster T8 Pro** (CC2500 multiprotocol). Check the firmware (`SYS` → Version, EdgeTX or OpenTX): ______
+- [x] Radio model: **Jumper T-Pro** (original, JP4IN1 multiprotocol), firmware **OpenTX 2.3.14**, no SD card in it (checked 1 Dec 2026; firmware and EEPROM backed up)
 - [x] Receiver: **RadioMaster R88** (see [PARTS.md](PARTS.md#receiver-radiomaster-r88-both-versions))
 - [ ] Choose Budget or Better version
 - [ ] Ask the school: where can we fly, must a teacher be present, where can we charge LiPo batteries
 - [ ] Get the safety plan (below) signed by the teacher
-- [ ] Install PicaSim and connect the T8 Pro as a USB joystick
+- [ ] Install PicaSim and connect the T-Pro as a USB joystick
 
 ## Budget
 
@@ -80,10 +80,10 @@ Record big decisions and why, for the report.
 | Date | Decision | Why |
 |---|---|---|
 | 29 Nov 2026 | Foam KFm2 high-wing trainer, 1000 mm span | Cheap, easy to repair, slow and stable |
-| 30 Nov 2026 | Use the school's RadioMaster T8 Pro instead of a DIY ESP-NOW radio | Proven, longer range, failsafe built in |
+| 30 Nov 2026 | Use the school's Jumper T-Pro instead of a DIY ESP-NOW radio | Proven, longer range, failsafe built in |
 | 30 Nov 2026 | CNHL 2200mAh 3S battery for both versions | Cheaper than the 1500mAh and about 40% more flight time |
 | 30 Nov 2026 | Balance point 61 mm behind the wing leading edge | CG calculator and our VLM simulation both show it is stable (15% static margin) |
-| 1 Dec 2026 | Receiver: RadioMaster R88 for both versions | The T8 Pro only has a CC2500 module (FrSky D8/D16), no ELRS |
+| 1 Dec 2026 | Receiver: RadioMaster R88 for both versions | The Jumper T-Pro has a JP4IN1 multiprotocol module (FrSky D16), no ELRS |
 
 ## Report outline
 

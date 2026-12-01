@@ -36,7 +36,7 @@ Fill this in as you build and test. Predicted values come from [analysis/AERO_TE
 
 | Test | Pass? | Date | Notes |
 |---|---|---|---|
-| R88 binds to the T8 Pro (solid LED), frequency tune done | | | |
+| R88 binds to the T-Pro (solid LED), frequency tune done | | | |
 | Right stick right: right aileron up, left aileron down | | | |
 | Right stick back: elevator up | | | |
 | Left stick right: rudder right | | | |
