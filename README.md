@@ -2,12 +2,12 @@
 
 ![3D view of the plane](3d/plane_preview.png)
 
-A 1 m foam RC trainer plane flown with the school's (older) RadioMaster transmitter. Two versions share the same airframe and 3D files:
+A 1 m foam RC trainer plane flown with the school's **RadioMaster T8 Pro** transmitter and a **RadioMaster R88** receiver. Two versions share the same airframe, radio and 3D files:
 
-| Version | Receiver and power system | Cost | Parts |
+| Version | Power system | Cost | Parts |
 |---|---|---|---|
-| **Budget** | R88 or EPW6 receiver, A2212 motor, MG90S servos, 1x CNHL 2200mAh battery | Rp785.564 + receiver (about Rp1,0 juta) | [PARTS.md](PARTS.md#budget-version-rp785564--receiver) |
-| **Better** | RadioMaster ER6 receiver, SunnySky motor, Hobbywing ESC, Emax servos, 3 batteries | Rp2.728.750 | [PARTS.md](PARTS.md#better-version-rp2728750) |
+| **Budget** | A2212 motor, MG90S servos, 1x CNHL 2200mAh battery | about Rp985.000 | [PARTS.md](PARTS.md#budget-version-about-rp985000) |
+| **Better** | SunnySky motor, Hobbywing ESC, Emax servos, 3 batteries, smart charger | about Rp2.430.000 | [PARTS.md](PARTS.md#better-version-about-rp2430000) |
 
 | File | What it is |
 |---|---|
@@ -17,28 +17,26 @@ A 1 m foam RC trainer plane flown with the school's (older) RadioMaster transmit
 | [`PARTS.md`](PARTS.md) | Parts lists for both versions with Shopee links and prices |
 | [`BUILD_STEPS.md`](BUILD_STEPS.md) | Step-by-step checklist from ordering parts to first flight |
 | [`sim_controller/`](sim_controller/README.md) | DIY USB controller for PicaSim practice: Nano ESP32 + joystick + 10k pot |
-| [`radio/`](radio/README.md) | RadioMaster (EdgeTX) model files to import over USB-C: R88 / 4-in-1 and ELRS versions |
+| [`radio/`](radio/README.md) | T8 Pro (EdgeTX) model file to import over USB-C, for the R88 receiver |
 | [`FLIGHT_GUIDE.md`](FLIGHT_GUIDE.md) | How to fly: controls, radio setup, pre-flight checks, take-off, turns, landing, emergencies |
 | [`analysis/AERO_TEST.md`](analysis/AERO_TEST.md) | Test results: balance point, motor/prop (eCalc), airflow simulation (VLM) |
 | `analysis/vlm.py` | Vortex Lattice airflow simulation, run with `python analysis/vlm.py` |
 
-## RadioMaster setup
+## Radio setup (RadioMaster T8 Pro + R88)
 
-No code to upload: the receiver drives the ESC and servos directly.
+No code to upload: the receiver drives the ESC and servos directly. The T8 Pro has a built-in CC2500 multiprotocol module (no ELRS), so the receiver is the **R88** for both versions. Full menu steps: [FLIGHT_GUIDE.md](FLIGHT_GUIDE.md#1-set-up-the-radiomaster-t8-pro-once).
 
-1. Check which radio system the RadioMaster has (start screen or back sticker): **ELRS** or **4-in-1 / CC2500**. This decides the receiver; see [Which receiver?](PARTS.md#which-receiver-check-the-radiomaster-first).
-2. Bind the receiver:
-   - **R88 (4-in-1 / CC2500):** on the RadioMaster create a model with protocol **FrSky D16** (or D8), hold the R88 bind button while powering it, then press Bind on the radio.
-   - **EPW6 / ER6 (ELRS):** update the radio and receiver to the same ExpressLRS version (ExpressLRS Configurator) and set the same **binding phrase** on both.
+1. Check the firmware: `SYS` → Version. **EdgeTX** can import the ready-made model in [`radio/`](radio/README.md). **OpenTX** (factory firmware on older T8 Pros) cannot; set the model up by hand or update to EdgeTX (2.11 is the last EdgeTX version for the T8 Pro).
+2. Bind: Internal RF → **MULTI**, protocol **FrSky X**, sub-type **D16**. Hold the R88 bind button while powering it, then press Bind on the radio. Then fine-tune the frequency (**Freq tune**) as described in the flight guide.
 3. Plug into the receiver: aileron servos (Y-cable) on CH1, elevator on CH2, ESC on CH3 (throttle), rudder on CH4 (default AETR order). The ESC's BEC powers the receiver and the servos.
-4. Better (ER6) only: solder the battery voltage wire to the ER6 **VBAT** input so the RadioMaster screen shows the plane battery voltage; set a low-voltage alarm at 3.5 V per cell (10.5 V). Without voltage telemetry, use a timer: land after 10 minutes.
-5. Set **failsafe**: throttle cut, servos centred (R88: set it on the radio's model failsafe page; ELRS: in the ExpressLRS settings). Test it by switching the transmitter off with the prop removed.
+4. Arm switch: **SA** (SA up = motor locked). Battery: the R88 has no voltage telemetry, so use the timer and land after 10 minutes.
+5. Set **failsafe** on the radio (Internal RF → Failsafe → Custom: throttle -100, other channels centred). Test it by switching the transmitter off with the prop removed.
 6. Props: Budget uses the 1045 prop that comes with the A2212. Better uses an **8x4.5 or 9x5** prop on the SunnySky 1400KV; check with the watt meter that full throttle stays under 20 A.
 
 ## Safety
 
 - **Take the propeller off** for all bench tests.
-- Arm the motor only with the throttle at zero; use the RadioMaster's arm switch.
+- Arm the motor only with the throttle at zero; use the T8 Pro's arm switch (SA).
 - Charge LiPos only on a balance charger, in a LiPo bag, never unattended.
 - Fly in an open field, light wind, teacher present, away from people, roads and buildings.
 

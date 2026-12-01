@@ -11,7 +11,7 @@ Two students. Each owns an area, both help everywhere, and we swap for the repor
 | Area | Owner | What it covers |
 |---|---|---|
 | Build and electronics | Student A | Foam cutting, 3D printing, motor, ESC, servos, wiring, soldering |
-| Radio, testing and safety | Student B | RadioMaster setup, simulator practice, bench tests, test logbook, safety plan |
+| Radio, testing and safety | Student B | T8 Pro radio setup, simulator practice, bench tests, test logbook, safety plan |
 | Report and presentation | Both | Write-up, photos, predicted vs measured, lessons learned |
 
 Fill in the names here: Student A = ______, Student B = ______. Supervising teacher = ______.
@@ -22,31 +22,31 @@ Dates assume we start the week of 30 Nov 2026; move them for school holidays.
 
 | Week | Dates | Milestone | Done when |
 |---|---|---|---|
-| 1 | 30 Nov - 6 Dec | **Decide and approve** | Radio model known, receiver chosen, budget approved, safety plan signed |
+| 1 | 30 Nov - 6 Dec | **Decide and approve** | R88 receiver ordered, budget approved, safety plan signed |
 | 2 | 7 - 13 Dec | **Order parts, start simulator** | All parts ordered; both of us practising in PicaSim |
 | 3 | 14 - 20 Dec | **Practice glider** | Small free-flight glider built, balanced and flying in circles |
 | 4 | 21 - 27 Dec | **Print and cut** | 3D parts printed; foam templates checked 1:1; all foam parts cut |
 | 5 | 28 Dec - 3 Jan | **Airframe** | Wing (with spar and dihedral), fuselage and tail glued; elevator notch cut |
-| 6 | 4 - 10 Jan | **Electronics and radio** | Motor, ESC, servos, receiver installed; model loaded on the RadioMaster |
+| 6 | 4 - 10 Jan | **Electronics and radio** | Motor, ESC, servos, receiver installed; model loaded on the T8 Pro |
 | 7 | 11 - 17 Jan | **Bench tests** | Every item in "Bench tests" in [TEST_LOG.md](TEST_LOG.md) passed, prop off then on |
 | 8 | 18 - 24 Jan | **Glide test and first flight** | Hand-glide test, then first flight with an experienced pilot or teacher present |
 | 9 | 25 - 31 Jan | **Flights and report** | 3 good flights logged; report and presentation done |
 
 ## Week 1 checklist (do these first)
 
-- [ ] Find the RadioMaster model and module type (`SYS` → Version, sticker on the back). Write it here: ______
-- [ ] Choose the receiver from [PARTS.md](PARTS.md#which-receiver-check-the-radiomaster-first): R88 (4-in-1) or EPW6 / ER6 (ELRS)
+- [x] Radio model: **RadioMaster T8 Pro** (CC2500 multiprotocol). Check the firmware (`SYS` → Version, EdgeTX or OpenTX): ______
+- [x] Receiver: **RadioMaster R88** (see [PARTS.md](PARTS.md#receiver-radiomaster-r88-both-versions))
 - [ ] Choose Budget or Better version
 - [ ] Ask the school: where can we fly, must a teacher be present, where can we charge LiPo batteries
 - [ ] Get the safety plan (below) signed by the teacher
-- [ ] Install PicaSim and connect the RadioMaster as a USB joystick
+- [ ] Install PicaSim and connect the T8 Pro as a USB joystick
 
 ## Budget
 
 | Version | Parts | +20% shipping and crash spares | Plan for |
 |---|---|---|---|
-| Budget | about Rp1.000.000 | about Rp200.000 | **Rp1,2 juta** |
-| Better | Rp2.728.750 | about Rp550.000 | **Rp3,3 juta** |
+| Budget | about Rp985.000 | about Rp200.000 | **Rp1,2 juta** |
+| Better | about Rp2.430.000 | about Rp490.000 | **Rp2,9 juta** |
 
 Crash spares to expect: 4 props, 2 foam sheets, 1 servo, glue. For the Budget version, also add the [watt meter (Rp95.500)](https://shopee.co.id/DC-watt-meter-60V-100A-volt-ampere-rc-watt-meter-Dc-60V-100A-power-analyzer-i.126515461.6261703257): it is the only way to check the motor stays inside its power rating.
 
@@ -54,7 +54,7 @@ Crash spares to expect: 4 props, 2 foam sheets, 1 servo, glue. For the Budget ve
 
 | Risk | How likely | What we do |
 |---|---|---|
-| Receiver does not match the RadioMaster | High until checked | Check the radio model in week 1 before ordering the receiver |
+| R88 link problems (bind or short range) | Low | Do the frequency tune after binding; range-check 30 m on the ground before every first flight of the day |
 | Crash on the first flight | High | Simulator practice (10 clean landings in a row), practice glider first, experienced pilot or trainer cable for the first flight |
 | Plane heavier than 700 g | Medium | Weigh every part; keep glue light; check stall speed and thrust again if over 750 g |
 | Motor overheats (budget A2212 over 150 W at full throttle) | Medium | 90% throttle limit on the radio; measure current with the watt meter; full throttle only for take-off |
@@ -80,10 +80,10 @@ Record big decisions and why, for the report.
 | Date | Decision | Why |
 |---|---|---|
 | 29 Nov 2026 | Foam KFm2 high-wing trainer, 1000 mm span | Cheap, easy to repair, slow and stable |
-| 30 Nov 2026 | Use the school's RadioMaster instead of a DIY ESP-NOW radio | Proven, longer range, failsafe built in |
+| 30 Nov 2026 | Use the school's RadioMaster T8 Pro instead of a DIY ESP-NOW radio | Proven, longer range, failsafe built in |
 | 30 Nov 2026 | CNHL 2200mAh 3S battery for both versions | Cheaper than the 1500mAh and about 40% more flight time |
 | 30 Nov 2026 | Balance point 61 mm behind the wing leading edge | CG calculator and our VLM simulation both show it is stable (15% static margin) |
-| | Receiver: ______ | Depends on the RadioMaster's module |
+| 1 Dec 2026 | Receiver: RadioMaster R88 for both versions | The T8 Pro only has a CC2500 module (FrSky D8/D16), no ELRS |
 
 ## Report outline
 

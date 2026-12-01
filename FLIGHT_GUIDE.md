@@ -15,27 +15,28 @@ How to fly the NOLA RC trainer safely, from radio setup to landing. Read it all 
 
 Stick right = right aileron **up**, left aileron **down**. Stick back = elevator **up**. Left stick right = rudder **right**.
 
-## 1. Set up the RadioMaster (once)
+## 1. Set up the RadioMaster T8 Pro (once)
 
-No coding needed: the RadioMaster runs **EdgeTX** (very old ones: OpenTX), and you set it up in its menus. Takes about 15 minutes.
+No coding needed: you set up the T8 Pro in its menus. Takes about 15 minutes. Check the firmware first: `SYS` → Version. Older T8 Pros came with **OpenTX**; the menus are almost the same as EdgeTX, but only **EdgeTX** can import the ready-made model file. EdgeTX 2.11 is the last version that supports the T8 Pro.
 
-**Shortcut:** on EdgeTX 2.9 or newer you can import a ready-made model file over USB-C instead: see [radio/README.md](radio/README.md). You still need to set the failsafe and do the checks below. Menu names can differ a little between radio models and versions. **Do all of this with the propeller OFF.**
+**Shortcut (EdgeTX 2.9 to 2.11):** import the ready-made model file over USB-C instead: see [radio/README.md](radio/README.md). You still need to bind, set the failsafe and do the checks below. **Do all of this with the propeller OFF.**
 
 | # | What | Where in EdgeTX | Setting |
 |---|---|---|---|
 | 1 | Stick mode | `SYS` → Radio setup → Mode | **Mode 2** (throttle on the left stick) |
 | 2 | New model | `MDL` → Model select → New model | Template **Airplane**, name it `NOLA` |
-| 3 | Radio link | `MDL` → Model setup → Internal RF | **R88** (4-in-1 radio): Mode **MULTI**, protocol **FrSky X** (D16), sub-type D16. **EPW6 / ER6** (ELRS radio): Mode **CRSF** (ELRS) |
-| 4 | Bind | Same page → **Bind** | **R88:** hold the R88 bind button while powering the plane, press Bind on the radio, wait for a solid LED, re-power the plane. **ELRS:** same ExpressLRS version and **binding phrase** on radio and receiver (ExpressLRS Configurator) |
+| 3 | Radio link | `MDL` → Model setup → Internal RF | Mode **MULTI**, protocol **FrSky X** (D16), sub-type **D16**, channels CH1-8 |
+| 4 | Bind | Same page → **Bind** | Hold the R88 bind button while powering the plane, press Bind on the radio, wait for a solid LED, then re-power the plane |
+| 4b | Frequency tune | Same page → **Freq tune** (RF freq. fine tune) | D16 receivers need this once. Plane powered, 1-2 m away: raise the value in steps of 10 until the R88 loses the link (LED changes), write it down; do the same going negative. Set the value **halfway between the two**. Bind again if needed |
 | 5 | Channel order | Airplane template | **AETR**: CH1 aileron, CH2 elevator, CH3 throttle, CH4 rudder. Plug the servos in the same order |
 | 6 | Rates and expo | `INPUTS` → Ail, then Ele | **Weight 70%**, **Expo 30%** (gentle for learning; raise later) |
 | 7 | Throttle limit | `OUTPUTS` → CH3 | **Max 90%** (keeps the A2212 inside its power rating, see [AERO_TEST](analysis/AERO_TEST.md)) |
-| 8 | Arm switch | `SPECIAL FUNCTIONS` → new line | Switch **SF↑**, function **Override CH3**, value **-100**. Motor can only run with SF down. Always disarm when carrying the plane |
+| 8 | Arm switch | `SPECIAL FUNCTIONS` → new line | Switch **SA↑**, function **Override CH3**, value **-100**. Motor can only run with SA down (SA is a 2-position switch; its label is printed next to it). Always disarm when carrying the plane |
 | 9 | Wrong direction? | `OUTPUTS` → that channel | **Invert** (check against the table in "The controls") |
 | 10 | Centre the flaps | `OUTPUTS` → that channel → Subtrim | Small adjustments only; fix big offsets with the pushrod |
-| 11 | Failsafe | **R88:** `MDL` → Model setup → Failsafe. **ELRS:** receiver settings (ELRS Lua script, `SYS` → Tools) | **Custom**: throttle **-100**, other channels centred. Then press **Set** with the sticks centred and throttle down |
+| 11 | Failsafe | `MDL` → Model setup → Internal RF → Failsafe | **Custom**: throttle **-100**, other channels centred. Then press **Set** with the sticks centred and throttle down |
 | 12 | Flight timer | `MDL` → Model setup → Timer 1 | **10:00**, counting down, start **THs** (runs while throttle is up), sound at end |
-| 13 | Battery alarm (Better / ER6 only) | `TELEMETRY` → Discover new sensors, then `LOGICAL SWITCHES` + `SPECIAL FUNCTIONS` | Voltage sensor below **10.5 V** → play a sound |
+| 13 | Signal alarm | `TELEMETRY` → Discover new sensors | The R88 sends **RSSI** (signal strength) only, no battery voltage. Keep the radio's RSSI low/critical alarms on: if it warns, fly closer. Use the timer (step 12) for the battery |
 
 ### ESC brake (stop the prop when gliding)
 
@@ -56,7 +57,7 @@ Check: plug in again with throttle down, spin the motor up, then cut the throttl
 
 **Test it all (prop off, plane battery in):**
 - [ ] Each stick moves the right flap the right way (see "The controls").
-- [ ] With SF up, throttle stick does nothing. With SF down, the motor follows the stick.
+- [ ] With SA up, throttle stick does nothing. With SA down, the motor follows the stick.
 - [ ] Switch the radio **off**: the motor stops within a second and the flaps centre (failsafe).
 - [ ] Throttle up: the timer starts counting.
 - [ ] Throttle back to zero: the motor stops quickly (ESC brake on).
@@ -99,7 +100,7 @@ A little rudder (left stick) in the same direction as the aileron makes turns sm
 
 ## 5. Landing
 
-1. Start when the **10-minute timer** beeps (Better version: when the RadioMaster low-voltage alarm sounds).
+1. Start when the **10-minute timer** beeps (both versions: the R88 cannot send battery voltage, so the timer is the battery alarm).
 2. Fly a wide circuit and line up **into the wind**, far out.
 3. Reduce throttle to about **20-30%** and let the plane descend slowly in a straight line, wings level.
 4. About 1 m above the grass, throttle to **zero** and gently hold a little **up elevator** so the plane floats and settles (the "flare").

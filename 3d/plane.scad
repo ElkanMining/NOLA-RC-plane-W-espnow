@@ -1,5 +1,5 @@
 // NOLA RC trainer plane: 3 mm foam (Depron / Polyfoam) + 3D printed parts
-// Power: A2212 1000KV + 30A ESC + 1045 prop + 3S 2200 mAh (~14 min flights). Radio: RadioMaster + PWM receiver (R88, EPW6 or ER6).
+// Power: A2212 1000KV + 30A ESC + 1045 prop + 3S 2200 mAh (~14 min flights). Radio: RadioMaster T8 Pro + R88 PWM receiver.
 // Span 1000 mm, wing area ~22 dm2, expected flying weight ~600-700 g (gentle trainer).
 //
 // Open in OpenSCAD (free, openscad.org). Set PART, then:
@@ -12,7 +12,7 @@
 //   "motor_mount"  printed firewall for the A2212
 //   "control_horn" one control horn (print 4)
 //   "servo_mount"  one 9g servo frame (print 4)
-//   "rx_tray"      tray for the receiver (R88 / EPW6 / ER6)
+//   "rx_tray"      tray for the R88 receiver
 //   "print_all"    all printed parts on one plate
 PART = "assembly";
 $fn = 48;
@@ -215,7 +215,7 @@ module servo_mount() {        // 9g servo (SG90 / MG90S), body 23 x 12.5 mm, tab
   }
 }
 
-module rx_tray() {            // PWM receiver (R88 / EPW6 / ER6), up to 45 x 28 mm
+module rx_tray() {            // R88 PWM receiver (40 x 26 mm), fits up to 45 x 28 mm
   L = 46; W = 29; wall = 1.5; H = 10;
   difference() {
     translate([-wall, -wall, 0]) cube([L + 2 * wall, W + 2 * wall, H]);

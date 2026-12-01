@@ -199,7 +199,7 @@ inputNames:
     val: Rud
 customFn:
   0:
-    swtch: SF0
+    swtch: SA0
     func: OVERRIDE_CHANNEL
     def: 2,-100,1
 thrTraceSrc: Thr

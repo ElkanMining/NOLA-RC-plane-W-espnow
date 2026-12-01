@@ -36,13 +36,13 @@ Fill this in as you build and test. Predicted values come from [analysis/AERO_TE
 
 | Test | Pass? | Date | Notes |
 |---|---|---|---|
-| Receiver binds to the RadioMaster | | | |
+| R88 binds to the T8 Pro (solid LED), frequency tune done | | | |
 | Right stick right: right aileron up, left aileron down | | | |
 | Right stick back: elevator up | | | |
 | Left stick right: rudder right | | | |
 | Control throws about 10 mm up and down | | | |
-| SF up: throttle does nothing (disarmed) | | | |
-| SF down: motor follows throttle | | | |
+| SA up: throttle does nothing (disarmed) | | | |
+| SA down: motor follows throttle | | | |
 | Radio off: motor stops within 1 s (failsafe) | | | |
 | ESC brake: motor stops quickly at zero throttle | | | |
 | Timer starts when throttle goes up | | | |
