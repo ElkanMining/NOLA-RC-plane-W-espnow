@@ -16,6 +16,7 @@ A 1 m foam RC trainer plane flown with the school's **Jumper T-Pro** transmitter
 | `3d/plane.scad` | The plane: 3D view, foam cutting templates and printed parts (OpenSCAD) |
 | [`PARTS.md`](PARTS.md) | Parts lists for both versions with Shopee links and prices |
 | [`BUILD_STEPS.md`](BUILD_STEPS.md) | Step-by-step checklist from ordering parts to first flight |
+| [`picasim/`](picasim/README.md) | Our plane for the PicaSim simulator (same size, weight, balance and motor), install with one command |
 | [`sim_controller/`](sim_controller/README.md) | DIY USB controller for PicaSim practice: Nano ESP32 + joystick + 10k pot |
 | [`radio/`](radio/README.md) | T-Pro (EdgeTX) model file to import over USB-C, for the R88 receiver |
 | [`FLIGHT_GUIDE.md`](FLIGHT_GUIDE.md) | How to fly: controls, radio setup, pre-flight checks, take-off, turns, landing, emergencies |
