@@ -2,27 +2,28 @@
 
 ## What is on our T-Pro now (OpenTX 2.3.14)
 
-The school's T-Pro runs OpenTX, so the models were made in **OpenTX Companion 2.3.15** and written straight to the radio's memory (bootloader mode: hold both horizontal trims inward while switching on, plug in USB, copy `EEPROM.BIN`). Backups of the radio memory before every change are kept on the build PC.
+The school's T-Pro runs OpenTX, so the models were made in **OpenTX Companion 2.3.15** and written straight to the radio's memory (bootloader mode: hold both horizontal trims inward while switching on, plug in USB, copy `EEPROM.BIN`). Backups of the radio memory before every change are kept on the build PC. **Choose "No" if the radio ever asks to format the EEPROM**, then restore a backup in bootloader mode.
 
-**Model 04 NOLA** (the real plane, R88 receiver: MULTI → FrSky → D16, failsafe throttle -100)
+**NOLA** (the real plane, R88 receiver: MULTI → FrSky → D16, failsafe throttle -100)
 
 | Control | Does |
 |---|---|
 | Sticks | Mode 2, AETR: CH1 aileron, CH2 elevator, CH3 throttle, CH4 rudder |
-| **SA** (arm) | Up = motor locked. Down = armed, **but only if the throttle stick is at the bottom** when you flip it (safe arm). Throttle up while flipping SA = stays locked: put SA up, throttle down, SA down again |
-| **S1 knob** | Normal rates: aileron and elevator 50% (left) to 100% (right), expo 30% |
-| **S2 knob** | Throttle limit: 40% (left) to 90% (right). Check both knobs before every flight; centre is a safe start |
-| **SW1 BST** (hold) | Boost: throttle limit 100% while held |
-| **SW2 RTE** (on/off) | High rates: aileron and elevator 100% whatever S1 says |
+| **SA** (arm) | Up = motor locked (throttle forced to -100). Down = armed. Always put the throttle down before flipping SA down |
+| Rates | Aileron and elevator 70% with 30% expo; rudder 100% with 20% expo |
+| Throttle | Normal range up to 90% |
+| **SW1 BST** (hold) | Boost: full 100% throttle while held |
+| **SW2 RTE** (on/off) | High rates: aileron and elevator 100% |
 | **SW3 TMR** (hold) | Reset Timer 1 |
 | **SW4 TRM** (hold) | Instant trim: hold 1 s in straight, level flight |
 | **SW5 TRN** (hold) | Trainer: hands the sticks to a second radio on the trainer jack |
 | **SW6 CUT** (on/off) | Motor cut |
 | Timer 1 "Fli" | 10:00 countdown while throttle is up, beeps each minute. Land when it ends |
-| Timer 2 "Bat" | Counts all motor time; kept after switch-off. Reset it by hand when the battery is charged |
 | Signal alarm | RSSI low 45 / critical 42 (radio beeps "signal low"): fly closer |
 
-**Model 05 PICASIM** (for the simulator over USB): AETR, elevator and throttle inverted to suit PicaSim, internal RF off, no arm switch. See [picasim/](../picasim/README.md).
+> **Tried and rejected by the radio (2 Dec 2026):** knob-controlled rates (S1) and throttle limit (S2) using global variables, safe arm with logical switches, a battery timer and custom telemetry screens. Companion 2.3.15 built the file, but the T-Pro's OpenTX 2.3.14 (Jumper build) reported **"EEPROM bad / format"** and wiped its memory. The working memory was restored from a backup. If you try these again, add them one at a time and check the radio after each.
+
+**PICASIM** (for the simulator over USB): AETR, elevator and throttle inverted to suit PicaSim, internal RF off, no arm switch. See [picasim/](../picasim/README.md).
 
 ## EdgeTX model file (only after updating the radio to EdgeTX)
 
