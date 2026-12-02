@@ -50,7 +50,7 @@ Built from 4 sheets of 3 mm foam (100 x 50 cm) plus printed parts. Open it in [O
 |---|---|
 | `"assembly"` | Look at the whole plane |
 | `"templates"` | Foam cutting templates. Export as SVG/PDF and print 1:1 (tiled), or copy the sizes with a ruler |
-| `"print_all"` | Motor firewall, 4 control horns, 4 servo frames, receiver tray. Export STL |
+| `"print_all"` | Motor firewall, 4 control horns, 4 servo frames, receiver tray. Ready-made STL files and print settings: [3d/stl/](3d/stl/README.md) |
 
 Build notes:
 - Wing: glue the KF top layer onto the front half of the wing bottom. Add a spar (6 mm wooden dowel) under the KF step, full span.
