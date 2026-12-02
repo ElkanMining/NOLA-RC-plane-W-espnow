@@ -30,6 +30,11 @@ const bool INVERT_THR = false;
 
 const int DEADBAND = 40;     // ignore tiny stick noise around the centre (ADC counts, 0-4095)
 
+// Set to true to print the raw pin readings on the USB serial port (115200) for wiring checks.
+// Resting values should be steady: joystick about 1800-2300, pot anywhere but not jumping,
+// button 1 (released) / 0 (pressed).
+const bool DEBUG_SERIAL = true;
+
 int centerAil = 2048;
 int centerEle = 2048;
 
@@ -63,6 +68,7 @@ void setup() {
 
   gamepad.begin();
   USB.begin();
+  if (DEBUG_SERIAL) Serial.begin(115200);
 
   delay(1000);               // hands off the stick: measure the centre
   centerAil = readAvg(PIN_AIL);
@@ -70,10 +76,22 @@ void setup() {
 }
 
 void loop() {
-  int8_t ail = stickAxis(readAvg(PIN_AIL), centerAil, INVERT_AIL);
-  int8_t ele = stickAxis(readAvg(PIN_ELE), centerEle, INVERT_ELE);
-  int8_t thr = potAxis(readAvg(PIN_THR), INVERT_THR);
-  uint32_t buttons = (digitalRead(PIN_BTN) == LOW) ? 1 : 0;
+  int rawAil = readAvg(PIN_AIL);
+  int rawEle = readAvg(PIN_ELE);
+  int rawThr = readAvg(PIN_THR);
+  int rawBtn = digitalRead(PIN_BTN);
+
+  int8_t ail = stickAxis(rawAil, centerAil, INVERT_AIL);
+  int8_t ele = stickAxis(rawEle, centerEle, INVERT_ELE);
+  int8_t thr = potAxis(rawThr, INVERT_THR);
+  uint32_t buttons = (rawBtn == LOW) ? 1 : 0;
+
+  static uint32_t lastPrint = 0;
+  if (DEBUG_SERIAL && millis() - lastPrint > 100) {
+    lastPrint = millis();
+    Serial.printf("A0(thr)=%4d A1(ail)=%4d A2(ele)=%4d D2(btn)=%d | centre ail=%d ele=%d\n",
+                  rawThr, rawAil, rawEle, rawBtn, centerAil, centerEle);
+  }
 
   // send(x, y, z, rz, rx, ry, hat, buttons)
   //   X = aileron, Y = elevator, Z = throttle, the rest unused (centred)

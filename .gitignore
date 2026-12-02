@@ -2,3 +2,7 @@
 *.stl
 
 !3d/stl/*.stl
+
+sim_controller/build/
+__pycache__/
+*.pyc
