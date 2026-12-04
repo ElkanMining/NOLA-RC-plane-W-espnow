@@ -4,7 +4,7 @@ Our own plane for PicaSim, built from the same numbers as [`3d/plane.scad`](../3
 
 | | NOLA in PicaSim |
 |---|---|
-| Wing | 1000 mm span, 220 mm chord, 3° dihedral, ailerons 130-480 mm from the centre (55 mm wide) |
+| Wing | 1000 mm span, 220 mm chord, 3° dihedral, ailerons from 130 mm out to the tips (370 x 55 mm) |
 | Tail | Stabiliser 380 x 100 mm with 35 mm elevator; fin 150 mm high with 40 mm rudder |
 | Fuselage | 800 mm, 80 mm high at the nose |
 | Weight and balance | 0.70 kg, balance point 61 mm behind the wing leading edge |

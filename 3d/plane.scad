@@ -25,7 +25,7 @@ CHORD = 220;
 KF_CHORD = 110;         // top layer of the KFm2 "step" airfoil (front half of the wing)
 AIL_CHORD = 55;         // aileron width (25% of chord)
 AIL_IN = 130;           // aileron start, from wing centre
-AIL_OUT = 480;          // aileron end, from wing centre
+AIL_OUT = 500;          // aileron end, from wing centre (runs to the tip: no fragile 20 mm stub)
 DIHEDRAL = 3;           // degrees per side
 WING_LE_X = 120;        // wing leading edge, measured from the firewall
 

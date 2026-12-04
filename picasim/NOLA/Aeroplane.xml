@@ -211,10 +211,10 @@ Aileron, elevator, rudder, throttle. Balance point 61 mm behind the wing leading
 
   <ControlSurface name="AileronLeft" source="Left2" angleMultiplier="-1"
     hingePoint1X="-0.1300" hingePoint1Y="0.0068" hingePoint1Z="0.1040"
-    hingePoint2X="-0.4800" hingePoint2Y="0.0252" hingePoint2Z="0.1040" />
+    hingePoint2X="-0.5000" hingePoint2Y="0.0262" hingePoint2Z="0.1040" />
   <ControlSurface name="AileronRight" source="Right2" angleMultiplier="1"
     hingePoint1X="0.1300" hingePoint1Y="0.0068" hingePoint1Z="0.1040"
-    hingePoint2X="0.4800" hingePoint2Y="0.0252" hingePoint2Z="0.1040" />
+    hingePoint2X="0.5000" hingePoint2Y="0.0262" hingePoint2Z="0.1040" />
   <ControlSurface name="Elevator" source="Tail" angleMultiplier="1"
     hingePoint1X="-0.1900" hingePoint1Y="0.0015" hingePoint1Z="0.5740"
     hingePoint2X="0.1900" hingePoint2Y="0.0015" hingePoint2Z="0.5740" />

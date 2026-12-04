@@ -55,7 +55,8 @@ Built from 4 sheets of 3 mm foam (100 x 50 cm) plus printed parts. Open it in [O
 Build notes:
 - Wing: glue the KF top layer onto the front half of the wing bottom. Add a spar (6 mm wooden dowel) under the KF step, full span.
 - Dihedral: cut the wing at the centre, sand a small bevel, and glue it back with each tip raised about 26 mm.
-- Ailerons, elevator, rudder: cut the hinge line 2/3 through the foam, bend, and tape both sides.
+- Ailerons run from 130 mm out to the wing tips (370 x 55 mm each): the piece cut out of each wing notch is the aileron (trim 1 mm off its inner end).
+- Ailerons, elevator, rudder: tape hinges. Leave a 1 mm gap, tape along the top, fold the flap fully down and tape the bottom too.
 - Rudder: the rudder (back 40 mm of the fin) sits on top of the elevator. Cut a **notch about 45 mm wide and 15 mm deep** in the middle of the elevator's back edge, under the rudder, so the elevator can move up without hitting it. Leave a 2 mm gap under the rudder.
 - **Balance point (CG): 61 mm behind the wing leading edge.** Slide the battery (CNHL 2200mAh, about 180 g) forward or back until the plane balances there. Never fly it tail-heavy; add a little nose weight if needed.
 - Motor: add about 2 degrees down-thrust and 2 degrees right-thrust with washers behind the motor.

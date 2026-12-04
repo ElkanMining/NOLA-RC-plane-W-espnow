@@ -25,7 +25,7 @@ def moved(poly, dx, dy):
     return [(px + dx, py + dy) for px, py in poly]
 
 
-SPAN, CHORD, KF, AIL_C, AIL_IN, AIL_OUT = 1000, 220, 110, 55, 130, 480
+SPAN, CHORD, KF, AIL_C, AIL_IN, AIL_OUT = 1000, 220, 110, 55, 130, 500   # ailerons run to the tips
 HS_SPAN, HS_CHORD, EL_C = 380, 100, 35
 FIN_H, FIN_ROOT, FIN_TIP, RUD_C = 150, 130, 80, 40
 FUS_L, FUS_H, W_NOSE, W_TAIL, KINK, RISE = 800, 80, 70, 40, 300, 40
@@ -48,7 +48,11 @@ for s in (-1, 1):
 x1, x2, x3, x4 = c - AIL_OUT, c - AIL_IN, c + AIL_IN, c + AIL_OUT
 wing = [(0, 0), (x1, 0), (x1, AIL_C), (x2, AIL_C), (x2, 0), (x3, 0), (x3, AIL_C), (x4, AIL_C), (x4, 0),
         (SPAN, 0), (SPAN, CHORD), (0, CHORD)]
+wing = [p for i, p in enumerate(wing) if i == 0 or p != wing[i - 1]]   # drop repeats when ailerons reach the tips
+if wing[-1] == wing[0]:
+    wing.pop()
 wing = moved(wing, 0, 10)
+AIL_LEN = AIL_OUT - AIL_IN - 1          # piece cut from the notch, 1 mm trimmed off the inner end
 sheet1 = {
     "title": "SHEET 1: WING (bottom layer, KF top layer, ailerons)",
     "parts": [
@@ -56,11 +60,12 @@ sheet1 = {
             ((c, 10), (c, 230), True, "centre: cut here for dihedral"),
             ((0, 10 + CHORD - KF), (SPAN, 10 + CHORD - KF), True, "KF top layer back edge (110 from LE)"),
         ]),
-        (rect(20, 250, AIL_OUT - AIL_IN - 2, AIL_C - 1), ["AILERON L  348 x 54"], (110, 272), []),
-        (rect(400, 250, AIL_OUT - AIL_IN - 2, AIL_C - 1), ["AILERON R  348 x 54"], (490, 272), []),
+        (rect(20, 250, AIL_LEN, AIL_C), [f"AILERON L  {AIL_LEN} x {AIL_C}", "(or use the piece cut from the notch)"], (110, 280), []),
+        (rect(420, 250, AIL_LEN, AIL_C), [f"AILERON R  {AIL_LEN} x {AIL_C}"], (510, 280), []),
         (rect(0, 330, SPAN, KF), ["KF TOP LAYER 1000 x 110", "glue on the front half of the wing"], (330, 395), []),
     ],
-    "dims": [((x1, 10), (x2, 10), "cutout 350 (130-480 from centre)"), ((0, 0), (SPAN, 0), "1000")],
+    "dims": [((x1, 10), (x2, 10), f"aileron notch {AIL_OUT - AIL_IN} x {AIL_C} ({AIL_IN}-{AIL_OUT} from centre, to the tip)"),
+             ((0, 0), (SPAN, 0), "1000")],
 }
 sheets.append(sheet1)
 
@@ -206,8 +211,11 @@ lines = [
     ("CUTTING", 12, True),
     ("Tape the template onto the foam (or trace it with a pen), then cut with a sharp knife", 10, False),
     ("along a metal ruler in 2-3 light passes. Black = cut line. Blue dashed = guide line, do", 10, False),
-    ("not cut through (dihedral centre line, KF layer edge). Hinge lines on ailerons, elevator", 10, False),
-    ("and rudder: cut 2/3 through the foam, bend, tape both sides.", 10, False),
+    ("not cut through (dihedral centre line, KF layer edge).", 10, False),
+    ("Ailerons: the piece you cut out of each wing notch IS the aileron (370 x 55, runs to the tip):", 10, False),
+    ("trim 1 mm off its inner end so it does not rub. The separate aileron outlines are spares.", 10, False),
+    ("Hinges (ailerons, elevator, rudder are separate pieces): leave a 1 mm gap, tape along the", 10, False),
+    ("top, fold the flap fully down and tape the bottom too.", 10, False),
     ("", 10, False),
     ("You can also skip printing: the overview pages give every measurement - draw the parts", 10, False),
     ("straight onto the foam with a ruler and a set square.", 10, False),

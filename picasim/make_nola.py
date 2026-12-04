@@ -23,7 +23,7 @@ PICASIM = r"C:\Program Files (x86)\PicaSim"
 
 # ---- dimensions from 3d/plane.scad (mm) ----
 SPAN, CHORD, KF_CHORD = 1000, 220, 110
-AIL_CHORD, AIL_IN, AIL_OUT = 55, 130, 480
+AIL_CHORD, AIL_IN, AIL_OUT = 55, 130, 500   # ailerons run to the tips
 DIHEDRAL = 3.0
 WING_LE_X = 120                     # wing leading edge behind the firewall
 CG_BEHIND_LE = 61                   # balance point
@@ -140,7 +140,8 @@ def build_model():
     for s in (1, -1):
         wing += plate(le, te, 0, s * m(AIL_IN), 0, m(FOAM))
         wing += plate(le, hinge, s * m(AIL_IN), s * m(AIL_OUT), 0, m(FOAM))
-        wing += plate(le, te, s * m(AIL_OUT), s * m(SPAN / 2), 0, m(FOAM))
+        if AIL_OUT < SPAN / 2:
+            wing += plate(le, te, s * m(AIL_OUT), s * m(SPAN / 2), 0, m(FOAM))
         wing += plate(le, kf_back, 0, s * m(SPAN / 2), m(FOAM), m(FOAM))
     M.obj("Wing", white, wing)
     M.obj("AileronLeft", red, plate(hinge - 0.001, te, m(AIL_IN), m(AIL_OUT), 0, m(FOAM)))
