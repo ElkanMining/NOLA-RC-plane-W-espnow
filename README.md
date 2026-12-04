@@ -49,7 +49,7 @@ Built from 4 sheets of 3 mm foam (100 x 50 cm) plus printed parts. Open it in [O
 | `PART` | Use |
 |---|---|
 | `"assembly"` | Look at the whole plane |
-| `"templates"` | Foam cutting templates. Export as SVG/PDF and print 1:1 (tiled), or copy the sizes with a ruler |
+| `"templates"` | Foam cutting templates. Ready to print: [3d/templates/NOLA_foam_templates.pdf](3d/templates/NOLA_foam_templates.pdf) (measurement overviews + 1:1 A4 tiles) |
 | `"print_all"` | Motor firewall, 4 control horns, 4 servo frames, receiver tray. Ready-made STL files and print settings: [3d/stl/](3d/stl/README.md) |
 
 Build notes:
